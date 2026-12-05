@@ -2,7 +2,7 @@
 
 Site vitrine statique et interactif présentant le profil, le parcours et les réalisations Data Engineering / Data Analysis de **Safi HABIBI** (étudiant en BUT 2 Science des Données — parcours VCOD à l'IUT de Metz & Licence 2 Mathématiques à Besançon), en recherche d'un **stage académique de 8 à 12 semaines à partir du 19 avril 2027**.
 
-> **Profil GitHub :** [@safihab275-coder](https://github.com/safihab275-coder) — **Dépôt :** [`safihab275-coder.github.io`](https://github.com/safihab275-coder/safihab275-coder.github.io)  
+> **Profil GitHub :** [@safihab275-coder](https://github.com/safihab275-coder) — **Dépôt :** [`safihab275-coder.github.io`](https://github.com/safihab275-coder/safi-habibi-coder.github.io)  
 > **Portfolio en ligne (GitHub Pages) :** https://safihab275-coder.github.io/
 
 ## Stack Technique

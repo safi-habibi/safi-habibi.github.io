@@ -1,54 +1,49 @@
 /* ==========================================================================
-   Portfolio Safi HABIBI — Main UI Controller & Metrics Hydration
+   Portfolio Safi HABIBI — Editorial UI Controller & Metrics Hydration
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  var THEME_KEY = 'portfolio-theme';
   var toastTimer = null;
   var activeModal = null;
   var lastFocusedElement = null;
 
-  var DIAGRAM_DETAILS = {
+  var PROTOCOL_DETAILS = {
     sae302: {
       xml: {
-        badge: '01 · XML Open Data (2024–2025)',
+        badge: 'ÉTAPE 1 · XML Open Data (2024–2025)',
         text: "Flux gouvernementaux annuels et journaliers (prix-carburants.gouv.fr) totalisant environ 9 millions d'enregistrements XML bruts sur 2024–2025, couvrant jusqu'à 9 726 stations actives/an et 6 carburants (Gazole, SP95, SP98, E10, E85, GPLc)."
       },
       hop: {
-        badge: '02 · Apache Hop (.hpl & .hwf, SCD1)',
+        badge: 'ÉTAPE 2 · Apache Hop (.hpl & .hwf, SCD1)',
         text: "Orchestration via le workflow w_chargement_global.hwf et des pipelines .hpl portables (${PROJECT_HOME}) exécutables en CLI via hop-conf.bat et hop-run.bat : chargement initial par lots de 5 000 lignes et mise à jour incrémentale SCD Type 1 (Insert / Update sur idStation)."
       },
       mariadb: {
-        badge: '03 · MariaDB (Schéma en étoile Cube v1)',
-        text: "Modèle décisionnel déployé sous MariaDB (init_schema_cube_v1.sql) : f_prixCarburant (2 662 330 lignes exactes via COUNT(*), 157,2 MiB ; estimation statistique InnoDB 2 653 802 dans HeidiSQL), d_Station (14 303), d_Date (731) et table auxiliaire d_carburant (6). d_services relève de l'extension Cube v2."
+        badge: 'ÉTAPE 3 · MariaDB (Schéma en étoile Cube v1)',
+        text: "Modèle décisionnel déployé sous MariaDB (init_schema_cube_v1.sql) : f_prixCarburant (2 662 330 lignes exactes via COUNT(*), 157,2 MiB ; estimation statistique InnoDB 2 653 802 dans HeidiSQL), d_Station (14 303), d_Date (731) et table auxiliaire d_carburant (6)."
       },
       olap: {
-        badge: '04 · Requêtes OLAP (HeidiSQL & SQL)',
+        badge: 'ÉTAPE 4 · Requêtes OLAP (HeidiSQL & SQL)',
         text: "Analyses décisionnelles sur 24 mois : surcoût autoroute (+16,5 cts/L sur le Gazole, +17,5 cts/L sur le SP98), classement des 13 régions métropolitaines (Corse 1,780 €/L vs Bretagne 1,644 €/L) et suivi mensuel 2024–2025."
       }
     },
     sae301: {
       sources: {
-        badge: '01 · Sites Mairies (HTML / PDF / Scans)',
-        text: "Collecte multi-formats sur 5 communes du Grand Est (période 2025) : Vandœuvre-lès-Nancy (159 décisions), Sarreguemines (138), Bischheim (112), Reims (100) et Haguenau (42), réparties dans 57 documents officiels."
+        badge: 'ÉTAPE 1 · Sites Mairies (HTML / PDF / Scans)',
+        text: "Collecte multi-formats sur 5 communes du Grand Est sur l'année 2025 : Vandœuvre-lès-Nancy (159 décisions), Sarreguemines (138), Bischheim (112), Reims (100) et Haguenau (42), réparties dans 57 documents officiels."
       },
       polite: {
-        badge: '02 · PoliteSession (robots.txt + Cache SHA-256)',
+        badge: 'ÉTAPE 2 · PoliteSession (robots.txt + Cache SHA-256)',
         text: "Client HTTP respectueux des règles robots.txt, temporisation entre requêtes et mise en cache locale par empreinte SHA-256. Face au blocage anti-bot de Reims, aucune tentative de contournement : intégration via dépôt manuel traçable (collection_mode=manuel)."
       },
       extract: {
-        badge: '03 · Extraction & OCR Tesseract (fra)',
+        badge: 'ÉTAPE 3 · Extraction & OCR Tesseract (fra)',
         text: "Parsing HTML (BeautifulSoup4) pour Haguenau (42 décisions), extraction PDF native (pdfplumber : 372 décisions) et bascule automatique vers Tesseract OCR en français pour les PDF scannés de Sarreguemines (137 décisions), totalisant 1 304 pages analysées."
       },
       qualite: {
-        badge: '04 · Déduplication, BAN & 75/75 Tests',
-        text: "Anonymisation RGPD (mask_personal), géocodage via l'API BAN (95/283 lieux cités géocodés avec score >= 0,6 + 551 entrées communales), audit humain sur 50 décisions (46 exploitables, 77 corrections, Kappa 0,586), 25/25 contrôles qualité et 75/75 tests unitaires et de non-régression (cellule 78)."
-      },
-      outputs: {
-        badge: '05 · CSV & Corpus JSONL',
-        text: "Production de livrables normalisés (decisions.csv, montants.csv, lieux.csv, documents.csv, corpus JSONL) totalisant 551 décisions, 2 638 montants financiers extraits (de 0,01 € à 53,57 M€) et un taux de thème INDETERMINE maîtrisé à 3,6 %."
+        badge: 'ÉTAPE 4 · BAN, RGPD, 75/75 Tests & Exports',
+        text: "Anonymisation RGPD (mask_personal), géocodage via l'API BAN (95/283 lieux cités avec score >= 0,6 + 551 entrées communales), audit humain croisé (Kappa 0,586), 25/25 contrôles qualité, 75/75 tests unitaires et exports normalisés CSV & corpus JSONL (2 638 montants)."
       }
     }
   };
@@ -67,49 +62,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Theme Toggle
-     ------------------------------------------------------------------------ */
-  function syncThemeUI(theme) {
-    var toggleBtn = document.getElementById('theme-toggle');
-    var themeMeta = document.querySelector('meta[name="theme-color"]');
-    var labelEl = toggleBtn ? toggleBtn.querySelector('.theme-label') : null;
-    var isLight = theme === 'light';
-
-    document.documentElement.setAttribute('data-theme', theme);
-    if (themeMeta) {
-      themeMeta.setAttribute('content', isLight ? '#f8fafc' : '#0b1120');
-    }
-    if (toggleBtn) {
-      toggleBtn.setAttribute('aria-pressed', String(isLight));
-      toggleBtn.setAttribute('aria-label', isLight ? 'Basculer vers le thème sombre' : 'Basculer vers le thème clair');
-    }
-    if (labelEl) {
-      labelEl.textContent = isLight ? 'Sombre' : 'Clair';
-    }
-  }
-
-  function initTheme() {
-    var current = document.documentElement.getAttribute('data-theme') || 'dark';
-    syncThemeUI(current);
-
-    var toggleBtn = document.getElementById('theme-toggle');
-    if (!toggleBtn) return;
-
-    toggleBtn.addEventListener('click', function () {
-      var active = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      var next = active === 'light' ? 'dark' : 'light';
-      syncThemeUI(next);
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch (e) {
-        // Ignore storage restrictions
-      }
-      window.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: next } }));
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Mobile Navigation Drawer & Scroll Spy
+     Mobile Navigation Drawer & Scroll Spy + Smooth Offset Scroll
      ------------------------------------------------------------------------ */
   function initMobileNav() {
     var btn = document.getElementById('mobile-menu-btn');
@@ -140,6 +93,25 @@
     });
   }
 
+  function initSmoothScroll() {
+    var header = document.querySelector('.site-header');
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var href = anchor.getAttribute('href');
+        if (!href || href.length <= 1) return;
+        var target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        var offset = (header ? header.offsetHeight : 70) + 12;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: 'smooth'
+        });
+      });
+    });
+  }
+
   function initScrollSpy() {
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav .nav-link'));
     if (!navLinks.length || typeof IntersectionObserver === 'undefined') return;
@@ -161,11 +133,115 @@
           });
         });
       },
-      { rootMargin: '-35% 0px -55% 0px' }
+      { rootMargin: '-32% 0px -55% 0px' }
     );
 
     sections.forEach(function (sec) {
       observer.observe(sec);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Gentle Scroll Reveal (18px fade-up, 0.6s)
+     ------------------------------------------------------------------------ */
+  function initScrollReveal() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!nodes.length || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var vh = window.innerHeight || 900;
+    var toObserve = [];
+
+    nodes.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top > vh * 0.92) {
+        el.classList.add('is-pending');
+        toObserve.push(el);
+      }
+    });
+
+    if (!toObserve.length) return;
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    toObserve.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Project Pill Filter Tabs
+     ------------------------------------------------------------------------ */
+  function initProjectFilters() {
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card[data-category]'));
+    if (!pills.length || !cards.length) return;
+
+    function applyFilter(filter) {
+      pills.forEach(function (btn) {
+        var active = btn.getAttribute('data-filter') === filter;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      cards.forEach(function (card) {
+        var cat = card.getAttribute('data-category');
+        var show = filter === 'all' || cat === filter;
+        card.hidden = !show;
+        if (show) {
+          card.classList.remove('is-pending');
+        }
+      });
+
+      window.dispatchEvent(new CustomEvent('portfolio:filterchange', { detail: { filter: filter } }));
+    }
+
+    pills.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-filter'));
+      });
+
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var dir = e.key === 'ArrowRight' ? 1 : -1;
+          var nextBtn = pills[(idx + dir + pills.length) % pills.length];
+          applyFilter(nextBtn.getAttribute('data-filter'));
+          nextBtn.focus();
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     FAQ Accordion
+     ------------------------------------------------------------------------ */
+  function initFaqAccordion() {
+    var triggers = document.querySelectorAll('.faq-trigger');
+    if (!triggers.length) return;
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        var panelId = btn.getAttribute('aria-controls');
+        var panel = panelId ? document.getElementById(panelId) : null;
+        var nextState = !expanded;
+
+        btn.setAttribute('aria-expanded', String(nextState));
+        if (panel) {
+          panel.hidden = !nextState;
+        }
+      });
     });
   }
 
@@ -232,17 +308,17 @@
   }
 
   /* ------------------------------------------------------------------------
-     Interactive SVG Diagram Inspector
+     4-Step Protocol Interactive Cards inside Modals
      ------------------------------------------------------------------------ */
-  function activateDiagramNode(nodeEl) {
-    var diagram = nodeEl.getAttribute('data-diagram');
-    var nodeId = nodeEl.getAttribute('data-node-id');
-    var info = DIAGRAM_DETAILS[diagram] && DIAGRAM_DETAILS[diagram][nodeId];
+  function activateProtocolStep(cardEl) {
+    var diagram = cardEl.getAttribute('data-diagram');
+    var nodeId = cardEl.getAttribute('data-node-id');
+    var info = PROTOCOL_DETAILS[diagram] && PROTOCOL_DETAILS[diagram][nodeId];
     if (!info) return;
 
-    var siblings = document.querySelectorAll('.svg-node[data-diagram="' + diagram + '"]');
+    var siblings = document.querySelectorAll('.protocol-card[data-diagram="' + diagram + '"]');
     siblings.forEach(function (el) {
-      var selected = el === nodeEl;
+      var selected = el === cardEl;
       el.classList.toggle('is-active', selected);
       el.setAttribute('aria-pressed', String(selected));
     });
@@ -253,17 +329,10 @@
     if (textEl) textEl.textContent = info.text;
   }
 
-  function initSvgDiagrams() {
-    document.querySelectorAll('.svg-node[data-diagram]').forEach(function (nodeEl) {
-      nodeEl.addEventListener('click', function () {
-        activateDiagramNode(nodeEl);
-      });
-
-      nodeEl.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activateDiagramNode(nodeEl);
-        }
+  function initProtocolSteps() {
+    document.querySelectorAll('.protocol-card[data-diagram]').forEach(function (cardEl) {
+      cardEl.addEventListener('click', function () {
+        activateProtocolStep(cardEl);
       });
     });
   }
@@ -417,7 +486,6 @@
   function hydrateFromMetrics(data) {
     if (!data) return;
 
-    // 1. Hero KPIs
     var kpiFact = document.getElementById('kpi-fact-rows');
     var kpiDecisions = document.getElementById('kpi-decisions');
     var kpiTests = document.getElementById('kpi-unit-tests');
@@ -437,7 +505,6 @@
       kpiQuality.textContent = data.sae301.meta.quality_checks_passed + '/' + data.sae301.meta.quality_checks_total;
     }
 
-    // 2. GitHub Contact Card
     var ghCard = document.getElementById('github-contact-card');
     var ghLabel = document.getElementById('github-contact-label');
     if (ghCard && ghLabel && data.profile) {
@@ -449,7 +516,6 @@
       ghCard.setAttribute('aria-label', 'Profil GitHub @' + username);
     }
 
-    // 3. SAÉ 3.02 Real SQL & Hop CLI Snippets
     if (data.sae302 && data.sae302.sql_snippets) {
       var snippets = data.sae302.sql_snippets;
       var ddlEl = document.getElementById('sql-ddl-star');
@@ -463,7 +529,6 @@
       if (cliEl && snippets.hop_cli) cliEl.textContent = snippets.hop_cli;
     }
 
-    // 4. SAÉ 3.01 Field Accuracy Table
     if (data.sae301 && Array.isArray(data.sae301.field_accuracy_human_eval)) {
       var tbody = document.getElementById('sae301-accuracy-tbody');
       if (tbody) {
@@ -472,19 +537,15 @@
           var tr = document.createElement('tr');
 
           var tdField = document.createElement('td');
-          tdField.className = 'mono';
           tdField.textContent = row.field;
 
           var tdN = document.createElement('td');
-          tdN.className = 'mono';
           tdN.textContent = String(row.n);
 
           var tdCorrect = document.createElement('td');
-          tdCorrect.className = 'mono';
           tdCorrect.textContent = String(row.correct);
 
           var tdPct = document.createElement('td');
-          tdPct.className = 'mono';
           tdPct.textContent = Number(row.accuracy_pct).toFixed(1).replace('.', ',') + ' %';
 
           tr.appendChild(tdField);
@@ -500,17 +561,18 @@
   function initMetricsHydration() {
     getMetricsPromise()
       .then(hydrateFromMetrics)
-      .catch(function () {
-        // Keep clean static fallback labels if metrics JSON cannot be fetched
-      });
+      .catch(function () {});
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initTheme();
     initMobileNav();
+    initSmoothScroll();
     initScrollSpy();
+    initScrollReveal();
+    initProjectFilters();
+    initFaqAccordion();
     initCopyEmail();
-    initSvgDiagrams();
+    initProtocolSteps();
     initModals();
     initMetricsHydration();
   });

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio Safi HABIBI — Chart.js Visualizations & Theme Synchronization
+   Portfolio Safi HABIBI — Chart.js Visualizations (Editorial Light Palette)
    Fetches ./data/projects-metrics.json and renders interactive charts.
    ========================================================================== */
 
@@ -8,6 +8,20 @@
 
   var chartInstances = [];
   var cachedMetrics = null;
+
+  var PALETTE = {
+    text: '#2F3B46',
+    muted: '#687078',
+    grid: '#EAE5DE',
+    tooltipBg: '#2F3B46',
+    tooltipBorder: '#465867',
+    slateBlue: '#465867',
+    slateBlueFill: 'rgba(70, 88, 103, 0.10)',
+    sage: '#6B8E7F',
+    ochre: '#C29B6B',
+    pearl: '#9BA3AB',
+    terracotta: '#B57C74'
+  };
 
   function getMetricsPromise() {
     if (!window.__PORTFOLIO_METRICS_PROMISE__) {
@@ -22,33 +36,19 @@
     return window.__PORTFOLIO_METRICS_PROMISE__;
   }
 
-  function getThemeColors() {
-    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    return {
-      isLight: isLight,
-      text: isLight ? '#334155' : '#cbd5e1',
-      muted: isLight ? '#475569' : '#94a3b8',
-      grid: isLight ? 'rgba(15, 23, 42, 0.1)' : 'rgba(148, 163, 184, 0.16)',
-      tooltipBg: isLight ? '#0f172a' : '#1e293b',
-      tooltipBorder: isLight ? '#334155' : 'rgba(148, 163, 184, 0.35)',
-      cyan: isLight ? '#0369a1' : '#38bdf8',
-      cyanFill: isLight ? 'rgba(3, 105, 161, 0.12)' : 'rgba(56, 189, 248, 0.14)',
-      emerald: isLight ? '#047857' : '#34d399',
-      amber: isLight ? '#d97706' : '#fbbf24',
-      slate: isLight ? '#64748b' : '#94a3b8',
-      rose: isLight ? '#be123c' : '#fb7185',
-      violet: isLight ? '#6d28d9' : '#a78bfa'
-    };
-  }
-
   function showChartFallback(canvasId, message) {
     var canvas = document.getElementById(canvasId);
     if (!canvas || !canvas.parentElement) return;
-    var wrap = canvas.parentElement;
-    wrap.innerHTML = '<div class="chart-fallback mono">' + message + '</div>';
+    canvas.parentElement.innerHTML = '<div class="chart-fallback">' + message + '</div>';
   }
 
-  function buildSae302TrendChart(metrics, palette) {
+  function isCanvasVisible(canvas) {
+    if (!canvas) return false;
+    if (canvas.closest('[hidden]')) return false;
+    return canvas.offsetParent !== null;
+  }
+
+  function buildSae302TrendChart(metrics) {
     var canvas = document.getElementById('chart-sae302-trend');
     if (!canvas) return null;
 
@@ -70,23 +70,25 @@
           {
             label: 'SP98 (€/L)',
             data: sp98Data,
-            borderColor: palette.amber,
+            borderColor: PALETTE.ochre,
             backgroundColor: 'transparent',
-            borderWidth: 2.2,
+            borderWidth: 2.1,
             pointRadius: 2.5,
             pointHoverRadius: 5,
-            tension: 0.25
+            pointBackgroundColor: PALETTE.ochre,
+            tension: 0.28
           },
           {
             label: 'Gazole (€/L)',
             data: gazoleData,
-            borderColor: palette.cyan,
-            backgroundColor: palette.cyanFill,
+            borderColor: PALETTE.slateBlue,
+            backgroundColor: PALETTE.slateBlueFill,
             fill: true,
-            borderWidth: 2.4,
+            borderWidth: 2.3,
             pointRadius: 2.5,
             pointHoverRadius: 5,
-            tension: 0.25
+            pointBackgroundColor: PALETTE.slateBlue,
+            tension: 0.28
           }
         ]
       },
@@ -98,15 +100,15 @@
           legend: {
             position: 'top',
             labels: {
-              color: palette.text,
+              color: PALETTE.text,
               usePointStyle: true,
               boxWidth: 8,
-              font: { family: "'Inter', sans-serif", size: 12, weight: '600' }
+              font: { family: "'Inter', sans-serif", size: 12, weight: '500' }
             }
           },
           tooltip: {
-            backgroundColor: palette.tooltipBg,
-            borderColor: palette.tooltipBorder,
+            backgroundColor: PALETTE.tooltipBg,
+            borderColor: PALETTE.tooltipBorder,
             borderWidth: 1,
             padding: 10,
             callbacks: {
@@ -119,28 +121,28 @@
         scales: {
           x: {
             ticks: {
-              color: palette.muted,
+              color: PALETTE.muted,
               maxRotation: 45,
               autoSkip: true,
               maxTicksLimit: 12,
-              font: { family: "'JetBrains Mono', monospace", size: 11 }
+              font: { family: "'Inter', sans-serif", size: 11 }
             },
-            grid: { color: palette.grid }
+            grid: { color: PALETTE.grid }
           },
           y: {
             ticks: {
-              color: palette.muted,
-              font: { family: "'JetBrains Mono', monospace", size: 11 },
+              color: PALETTE.muted,
+              font: { family: "'Inter', sans-serif", size: 11 },
               callback: function (v) { return Number(v).toFixed(2).replace('.', ',') + ' €'; }
             },
-            grid: { color: palette.grid }
+            grid: { color: PALETTE.grid }
           }
         }
       }
     });
   }
 
-  function buildSae301CommunesChart(metrics, palette) {
+  function buildSae301CommunesChart(metrics) {
     var canvas = document.getElementById('chart-sae301-communes');
     if (!canvas) return null;
 
@@ -162,26 +164,26 @@
           {
             label: 'Adoptée',
             data: communes.map(function (c) { return c.statuses.adoptee || 0; }),
-            backgroundColor: palette.emerald,
-            borderRadius: 3
+            backgroundColor: PALETTE.sage,
+            borderRadius: 4
           },
           {
             label: 'Annoncée seulement',
             data: communes.map(function (c) { return c.statuses.annoncee_seulement || 0; }),
-            backgroundColor: palette.cyan,
-            borderRadius: 3
+            backgroundColor: PALETTE.slateBlue,
+            borderRadius: 4
           },
           {
             label: 'Inconnu',
             data: communes.map(function (c) { return c.statuses.inconnu || 0; }),
-            backgroundColor: palette.slate,
-            borderRadius: 3
+            backgroundColor: PALETTE.pearl,
+            borderRadius: 4
           },
           {
             label: 'Retirée / Rejetée',
             data: communes.map(function (c) { return (c.statuses.retiree || 0) + (c.statuses.rejetee || 0); }),
-            backgroundColor: palette.rose,
-            borderRadius: 3
+            backgroundColor: PALETTE.terracotta,
+            borderRadius: 4
           }
         ]
       },
@@ -192,14 +194,14 @@
           legend: {
             position: 'top',
             labels: {
-              color: palette.text,
-              boxWidth: 12,
-              font: { family: "'Inter', sans-serif", size: 11, weight: '600' }
+              color: PALETTE.text,
+              boxWidth: 11,
+              font: { family: "'Inter', sans-serif", size: 11.5, weight: '500' }
             }
           },
           tooltip: {
-            backgroundColor: palette.tooltipBg,
-            borderColor: palette.tooltipBorder,
+            backgroundColor: PALETTE.tooltipBg,
+            borderColor: PALETTE.tooltipBorder,
             borderWidth: 1,
             padding: 10
           }
@@ -208,8 +210,8 @@
           x: {
             stacked: true,
             ticks: {
-              color: palette.text,
-              font: { family: "'Inter', sans-serif", size: 11, weight: '500' }
+              color: PALETTE.text,
+              font: { family: "'Inter', sans-serif", size: 11.5, weight: '500' }
             },
             grid: { display: false }
           },
@@ -217,17 +219,17 @@
             stacked: true,
             beginAtZero: true,
             ticks: {
-              color: palette.muted,
-              font: { family: "'JetBrains Mono', monospace", size: 11 }
+              color: PALETTE.muted,
+              font: { family: "'Inter', sans-serif", size: 11 }
             },
-            grid: { color: palette.grid }
+            grid: { color: PALETTE.grid }
           }
         }
       }
     });
   }
 
-  function buildSae301ThemesChart(metrics, palette) {
+  function buildSae301ThemesChart(metrics) {
     var canvas = document.getElementById('chart-sae301-themes');
     if (!canvas) return null;
 
@@ -249,7 +251,7 @@
             label: 'Décisions',
             data: topThemes.map(function (t) { return t.count; }),
             backgroundColor: topThemes.map(function (t) {
-              return t.theme === 'INDETERMINE' ? palette.amber : palette.cyan;
+              return t.theme === 'INDETERMINE' ? PALETTE.ochre : PALETTE.slateBlue;
             }),
             borderRadius: 4
           }
@@ -262,8 +264,8 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: palette.tooltipBg,
-            borderColor: palette.tooltipBorder,
+            backgroundColor: PALETTE.tooltipBg,
+            borderColor: PALETTE.tooltipBorder,
             borderWidth: 1,
             padding: 10,
             callbacks: {
@@ -279,83 +281,21 @@
           x: {
             beginAtZero: true,
             ticks: {
-              color: palette.muted,
-              font: { family: "'JetBrains Mono', monospace", size: 11 }
+              color: PALETTE.muted,
+              font: { family: "'Inter', sans-serif", size: 11 }
             },
-            grid: { color: palette.grid }
+            grid: { color: PALETTE.grid }
           },
           y: {
             ticks: {
-              color: palette.text,
-              font: { family: "'JetBrains Mono', monospace", size: 10.5 }
+              color: PALETTE.text,
+              font: { family: "'Inter', sans-serif", size: 11 }
             },
             grid: { display: false }
           }
         }
       }
     });
-  }
-
-  function applyThemeToCharts() {
-    if (!chartInstances.length) return;
-    var palette = getThemeColors();
-
-    chartInstances.forEach(function (entry) {
-      var chart = entry.chart;
-      var kind = entry.kind;
-      if (!chart) return;
-
-      if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
-        chart.options.plugins.legend.labels.color = palette.text;
-      }
-      if (chart.options.plugins && chart.options.plugins.tooltip) {
-        chart.options.plugins.tooltip.backgroundColor = palette.tooltipBg;
-        chart.options.plugins.tooltip.borderColor = palette.tooltipBorder;
-      }
-
-      if (chart.options.scales) {
-        if (chart.options.scales.x) {
-          if (chart.options.scales.x.ticks) {
-            chart.options.scales.x.ticks.color = kind === 'communes' ? palette.text : palette.muted;
-          }
-          if (chart.options.scales.x.grid && chart.options.scales.x.grid.display !== false) {
-            chart.options.scales.x.grid.color = palette.grid;
-          }
-        }
-        if (chart.options.scales.y) {
-          if (chart.options.scales.y.ticks) {
-            chart.options.scales.y.ticks.color = kind === 'themes' ? palette.text : palette.muted;
-          }
-          if (chart.options.scales.y.grid && chart.options.scales.y.grid.display !== false) {
-            chart.options.scales.y.grid.color = palette.grid;
-          }
-        }
-      }
-
-      if (kind === 'trend' && chart.data.datasets.length >= 2) {
-        chart.data.datasets[0].borderColor = palette.amber;
-        chart.data.datasets[1].borderColor = palette.cyan;
-        chart.data.datasets[1].backgroundColor = palette.cyanFill;
-      } else if (kind === 'communes' && chart.data.datasets.length >= 4) {
-        chart.data.datasets[0].backgroundColor = palette.emerald;
-        chart.data.datasets[1].backgroundColor = palette.cyan;
-        chart.data.datasets[2].backgroundColor = palette.slate;
-        chart.data.datasets[3].backgroundColor = palette.rose;
-      } else if (kind === 'themes' && chart.data.datasets.length >= 1) {
-        var labels = chart.data.labels || [];
-        chart.data.datasets[0].backgroundColor = labels.map(function (lbl) {
-          return lbl === 'INDETERMINE' ? palette.amber : palette.cyan;
-        });
-      }
-
-      chart.update('none');
-    });
-  }
-
-  function isCanvasVisible(canvas) {
-    if (!canvas) return false;
-    if (canvas.closest('[hidden]')) return false;
-    return canvas.offsetParent !== null;
   }
 
   function ensureThemesChart(metrics) {
@@ -370,9 +310,16 @@
     }
     var canvas = document.getElementById('chart-sae301-themes');
     if (!isCanvasVisible(canvas) || typeof window.Chart === 'undefined') return;
-    var palette = getThemeColors();
-    var themes = buildSae301ThemesChart(metrics, palette);
+    var themes = buildSae301ThemesChart(metrics);
     if (themes) chartInstances.push({ kind: 'themes', chart: themes });
+  }
+
+  function resizeVisibleCharts() {
+    chartInstances.forEach(function (entry) {
+      if (entry.chart && isCanvasVisible(entry.chart.canvas)) {
+        entry.chart.resize();
+      }
+    });
   }
 
   function initCharts() {
@@ -388,9 +335,8 @@
     getMetricsPromise()
       .then(function (metrics) {
         cachedMetrics = metrics;
-        var palette = getThemeColors();
-        var trend = buildSae302TrendChart(metrics, palette);
-        var communes = buildSae301CommunesChart(metrics, palette);
+        var trend = buildSae302TrendChart(metrics);
+        var communes = buildSae301CommunesChart(metrics);
 
         if (trend) chartInstances.push({ kind: 'trend', chart: trend });
         if (communes) chartInstances.push({ kind: 'communes', chart: communes });
@@ -417,6 +363,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', initCharts);
-  window.addEventListener('portfolio:themechange', applyThemeToCharts);
   window.addEventListener('portfolio:modalshown', handleModalShown);
+  window.addEventListener('portfolio:filterchange', resizeVisibleCharts);
 })();

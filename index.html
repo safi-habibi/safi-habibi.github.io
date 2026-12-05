@@ -1,29 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio de Safi HABIBI — Data Analyst / Data Engineer Junior. Étudiant en BUT 2 Science des Données (IUT de Metz) et Licence 2 Mathématiques. Projets Data Warehouse MariaDB / Apache Hop (SAÉ 3.02), Scraping & NLP municipal (SAÉ 3.01) et Séries temporelles sous R.">
-  <meta name="theme-color" content="#0b1120">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3ESH%3C/text%3E%3C/svg%3E">
-  <title>Safi HABIBI — Data Analyst / Data Engineer Junior | Portfolio</title>
+  <meta name="description" content="Portfolio de Safi HABIBI — Data Analyst & Data Engineer Junior. Étudiant en BUT 2 Science des Données (IUT de Metz) et Licence 2 Mathématiques. Projets Data Warehouse MariaDB / Apache Hop (SAÉ 3.02), Scraping & NLP municipal (SAÉ 3.01) et Séries temporelles sous R.">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F5' stroke='%23465867' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='600' font-size='26' fill='%232F3B46'%3ESH%3C/text%3E%3C/svg%3E">
+  <title>Safi HABIBI — Data Analyst &amp; Data Engineer Junior | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('portfolio-theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) {
-        // Fallback to default dark theme
-      }
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
@@ -33,15 +20,11 @@
 <body>
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
-  <!-- Sticky Header -->
+  <!-- Minimal Frosted Navbar -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#profil" aria-label="Safi HABIBI — Retour en haut">
-        <span class="brand-mark" aria-hidden="true">SH</span>
-        <span class="brand-text">
-          <span class="brand-name">Safi HABIBI</span>
-          <span class="brand-role">Data Analyst · Data Engineer</span>
-        </span>
+        <span class="brand-name">Safi HABIBI</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
@@ -53,45 +36,22 @@
       </nav>
 
       <div class="header-actions">
-        <button
-          type="button"
-          class="btn-icon theme-toggle"
-          id="theme-toggle"
-          aria-label="Basculer vers le thème clair"
-          aria-pressed="false"
-          title="Changer de thème (Clair / Sombre)"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <span class="theme-label">Clair</span>
-        </button>
-
-        <a class="btn btn-sm btn-primary header-cv" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
-          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>CV PDF</span>
+        <a class="btn-outline-pill header-cv" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
+          Télécharger CV
         </a>
 
         <button
           type="button"
-          class="btn-icon mobile-menu-btn"
+          class="mobile-menu-btn"
           id="mobile-menu-btn"
           aria-label="Ouvrir le menu de navigation"
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
         </button>
       </div>
@@ -105,7 +65,7 @@
         <a class="mobile-nav-link" href="#competences">Compétences</a>
         <a class="mobile-nav-link" href="#parcours">Parcours</a>
         <a class="mobile-nav-link" href="#contact">Contact</a>
-        <a class="btn btn-primary mobile-cv-btn" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
+        <a class="btn-primary-pill mobile-cv-btn" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
           Télécharger mon CV (PDF)
         </a>
       </nav>
@@ -113,82 +73,35 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero / Profile Section -->
+    <!-- Editorial Hero Section -->
     <section class="hero section" id="profil" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-grid">
+        <div class="hero-grid reveal">
           <div class="hero-content">
-            <div class="status-pill" role="status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Stage académique de 8 à 12 semaines à partir du 19 avril 2027</span>
-            </div>
+            <p class="eyebrow">STAGE DATA · 19 AVRIL 2027 · IUT DE METZ</p>
 
             <h1 id="hero-heading" class="hero-title">
-              Safi <span class="accent-gradient">HABIBI</span>
+              Safi HABIBI <span class="hero-title-sub">— <em>Data Analyst &amp; Data Engineer Junior</em></span>
             </h1>
 
-            <p class="hero-role">Data Analyst / Data Engineer Junior</p>
-
             <p class="hero-subtitle">
-              Étudiant en <strong>BUT 2 Science des Données</strong> (parcours VCOD, IUT de Metz) + <strong>Licence 2 Mathématiques</strong> (Besançon).
+              Étudiant en <strong>BUT 2 Science des Données</strong> (parcours VCOD, IUT de Metz) et titulaire d'une <strong>Licence 2 Mathématiques</strong> (Besançon). Basé à Thionville (Permis B), j'allie rigueur statistique et pratique de l'ingénierie des données.
             </p>
 
-            <div class="hero-meta-row">
-              <span class="meta-chip">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                Thionville, France (Permis B)
-              </span>
-              <span class="meta-chip mono">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-                ETL · SQL · Python · R
-              </span>
-            </div>
-
-            <p class="hero-summary">
-              Double culture statistique et ingénierie des données : de la collecte éthique multi-formats (HTML, PDF, OCR) jusqu'à la modélisation décisionnelle en schéma en étoile et l'analyse OLAP reproductible.
-            </p>
-
-            <div class="hero-ctas">
-              <a class="btn btn-primary" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
-                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Télécharger mon CV (PDF)
+            <div class="hero-actions">
+              <a class="btn-primary-pill" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
+                Télécharger mon CV
+                <span aria-hidden="true">→</span>
               </a>
-
-              <button
-                type="button"
-                class="btn btn-secondary copy-email-btn"
-                data-email="safi.habibi9@etu.univ-lorraine.fr"
-              >
-                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                Copier mon email
-              </button>
-
-              <a class="btn btn-ghost" href="#projets">
-                Explorer les projets
-                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+              <a class="link-arrow" href="#projets">
+                Explorer mes projets
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
 
           <div class="hero-visual">
-            <div class="profile-frame">
-              <div class="profile-glow" aria-hidden="true"></div>
+            <figure class="profile-frame">
               <img
                 src="./assets/profile.jpg"
                 alt="Portrait professionnel de Safi HABIBI"
@@ -197,228 +110,224 @@
                 class="profile-photo"
                 loading="eager"
               >
-              <div class="profile-badge mono">
-                <span class="badge-dot" aria-hidden="true"></span>
-                <span>IUT de Metz · VCOD</span>
-              </div>
-            </div>
+            </figure>
           </div>
         </div>
 
-        <!-- KPI Strip hydrated from projects-metrics.json -->
-        <div class="kpi-strip" aria-label="Indicateurs clés des réalisations">
+        <!-- Clean Editorial KPI Strip -->
+        <div class="kpi-strip reveal" aria-label="Indicateurs clés des réalisations">
           <article class="kpi-card">
-            <span class="kpi-value mono" id="kpi-fact-rows">2,66 M</span>
+            <span class="kpi-value" id="kpi-fact-rows">2,66 M</span>
             <span class="kpi-label">Relevés prix carburants structurés</span>
-            <span class="kpi-sub mono">SAÉ 3.02 · MariaDB</span>
+            <span class="kpi-sub">SAÉ 3.02 · MariaDB</span>
           </article>
           <article class="kpi-card">
-            <span class="kpi-value mono" id="kpi-decisions">551</span>
+            <span class="kpi-value" id="kpi-decisions">551</span>
             <span class="kpi-label">Décisions municipales extraites</span>
-            <span class="kpi-sub mono">SAÉ 3.01 · Grand Est</span>
+            <span class="kpi-sub">SAÉ 3.01 · Grand Est</span>
           </article>
           <article class="kpi-card">
-            <span class="kpi-value mono" id="kpi-unit-tests">75/75</span>
+            <span class="kpi-value" id="kpi-unit-tests">75/75</span>
             <span class="kpi-label">Tests unitaires &amp; non-régression</span>
-            <span class="kpi-sub mono">Python · Pipeline validé</span>
+            <span class="kpi-sub">Python · Pipeline validé</span>
           </article>
           <article class="kpi-card">
-            <span class="kpi-value mono" id="kpi-quality-checks">25/25</span>
+            <span class="kpi-value" id="kpi-quality-checks">25/25</span>
             <span class="kpi-label">Contrôles qualité automatisés</span>
-            <span class="kpi-sub mono">Pipeline reproductible</span>
+            <span class="kpi-sub">Chaîne reproductible</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Featured & Secondary Projects Section -->
+    <!-- Projects Section with Pill Filter Tabs -->
     <section class="section" id="projets" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow mono">01 // PROJETS DATA &amp; INGÉNIERIE</span>
-          <h2 id="projects-heading" class="section-title">Projets Phares &amp; Travaux en Cours</h2>
+        <div class="section-header centered reveal">
+          <p class="eyebrow">MES RÉALISATIONS</p>
+          <h2 id="projects-heading" class="section-title">Projets Data &amp; Ingénierie</h2>
           <p class="section-lead">
-            Chaque réalisation est documentée avec des métriques vérifiées issues des livrables réels, des schémas interactifs et des captures d'exécution anonymisées.
+            Des réalisations documentées par des métriques réelles. Filtrez par projet ou ouvrez la fiche technique pour explorer le pipeline et le code.
           </p>
         </div>
 
-        <!-- Project 1: SAÉ 3.02 -->
-        <article class="project-card" id="projet-sae302" aria-labelledby="sae302-title">
-          <div class="project-header">
-            <div class="project-title-group">
-              <div class="project-badges">
-                <span class="badge badge-primary mono">SAÉ 3.02 · PROJET PHARE</span>
-                <span class="badge badge-emerald mono">Data Warehouse &amp; ETL</span>
+        <!-- Pill Tabs -->
+        <div class="filter-pills reveal" role="tablist" aria-label="Filtrer les projets">
+          <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">
+            Tous
+          </button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="sae302">
+            SAÉ 3.02 · Data Warehouse
+          </button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="sae301">
+            SAÉ 3.01 · Scraping
+          </button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="r">
+            Séries temporelles R
+          </button>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: SAÉ 3.02 -->
+          <article class="editorial-card project-card reveal" id="projet-sae302" data-category="sae302" aria-labelledby="sae302-title">
+            <div class="project-header">
+              <div class="project-title-group">
+                <p class="card-kicker">SAÉ 3.02 · Data Warehouse &amp; ETL</p>
+                <h3 id="sae302-title" class="project-title">Data Warehouse Prix des Carburants (France 2024–2025)</h3>
+                <p class="project-desc">
+                  Entrepôt décisionnel MariaDB alimenté par Apache Hop depuis les flux XML Open Data (~9 M d'enregistrements bruts) : initialisation par lots de 5 000 lignes et mise à jour incrémentale SCD Type 1.
+                </p>
               </div>
-              <h3 id="sae302-title" class="project-title">Data Warehouse Prix des Carburants (France 2024–2025)</h3>
-              <p class="project-desc">
-                Entrepôt décisionnel <strong>MariaDB</strong> alimenté par <strong>Apache Hop</strong> depuis les flux XML Open Data (~9 M bruts) : initialisation par lots de 5 000 lignes et incrémental <strong>SCD Type 1</strong>.
-              </p>
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn-primary-pill open-modal-btn"
+                  data-modal-target="modal-sae302"
+                >
+                  Voir le détail technique
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
-            <div class="project-actions">
-              <button
-                type="button"
-                class="btn btn-primary open-modal-btn"
-                data-modal-target="modal-sae302"
-              >
-                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  <line x1="11" y1="8" x2="11" y2="14"></line>
-                  <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-                Voir l'architecture ETL &amp; extraits SQL
-              </button>
-            </div>
-          </div>
 
-          <div class="tech-tags" aria-label="Technologies utilisées pour la SAÉ 3.02">
-            <span class="tag mono">Apache Hop</span>
-            <span class="tag mono">MariaDB</span>
-            <span class="tag mono">HeidiSQL</span>
-            <span class="tag mono">SQL (OLAP)</span>
-            <span class="tag mono">SCD Type 1</span>
-          </div>
+            <div class="tech-tags" aria-label="Technologies SAÉ 3.02">
+              <span class="tag">Apache Hop</span>
+              <span class="tag">MariaDB</span>
+              <span class="tag">HeidiSQL</span>
+              <span class="tag">SQL (OLAP)</span>
+              <span class="tag">SCD Type 1</span>
+            </div>
 
-          <div class="project-kpis-row" aria-label="Métriques clés SAÉ 3.02">
-            <div class="project-kpi">
-              <span class="project-kpi-val mono">2,66 M relevés</span>
-              <span class="project-kpi-lbl">Table de faits <code class="inline-code">f_prixCarburant</code></span>
+            <div class="project-kpis-row" aria-label="Métriques clés SAÉ 3.02">
+              <div class="project-kpi">
+                <span class="project-kpi-val">2,66 M relevés</span>
+                <span class="project-kpi-lbl">Table de faits f_prixCarburant</span>
+              </div>
+              <div class="project-kpi">
+                <span class="project-kpi-val">~9 700 stations/an</span>
+                <span class="project-kpi-lbl">9 557 en 2024 · 9 726 en 2025</span>
+              </div>
+              <div class="project-kpi">
+                <span class="project-kpi-val">+17 cts/L sur autoroute</span>
+                <span class="project-kpi-lbl">+16,5 cts Gazole · +17,5 cts SP98</span>
+              </div>
             </div>
-            <div class="project-kpi">
-              <span class="project-kpi-val mono">~9 700 stations/an</span>
-              <span class="project-kpi-lbl">9 557 en 2024 · 9 726 en 2025</span>
-            </div>
-            <div class="project-kpi">
-              <span class="project-kpi-val mono accent-amber">+17 cts/L sur autoroute</span>
-              <span class="project-kpi-lbl">+16,5 cts Gazole · +17,5 cts SP98</span>
-            </div>
-          </div>
 
-          <div class="project-visual-single">
             <div class="chart-card">
               <div class="chart-header">
                 <div>
                   <h4 class="chart-title">Évolution mensuelle moyenne : Gazole vs SP98 (2024–2025)</h4>
-                  <p class="chart-sub">24 mois agrégés depuis <code class="inline-code">f_prixCarburant</code></p>
+                  <p class="chart-sub">24 mois agrégés depuis f_prixCarburant</p>
                 </div>
-                <span class="mono chart-pill">€/L TTC</span>
+                <span class="chart-pill">€/L TTC</span>
               </div>
               <div class="chart-canvas-wrap">
                 <canvas id="chart-sae302-trend" aria-label="Graphique de l'évolution mensuelle des prix du Gazole et du SP98 entre 2024 et 2025"></canvas>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 2: SAÉ 3.01 -->
-        <article class="project-card" id="projet-sae301" aria-labelledby="sae301-title">
-          <div class="project-header">
-            <div class="project-title-group">
-              <div class="project-badges">
-                <span class="badge badge-primary mono">SAÉ 3.01 · PROJET PHARE</span>
-                <span class="badge badge-emerald mono">Scraping Éthique, OCR &amp; Qualité</span>
+          <!-- Project 2: SAÉ 3.01 -->
+          <article class="editorial-card project-card reveal" id="projet-sae301" data-category="sae301" aria-labelledby="sae301-title">
+            <div class="project-header">
+              <div class="project-title-group">
+                <p class="card-kicker">SAÉ 3.01 · Collecte Web, OCR &amp; Qualité</p>
+                <h3 id="sae301-title" class="project-title">Observatoire des Décisions Municipales du Grand Est</h3>
+                <p class="project-desc">
+                  Pipeline Python de collecte éthique, extraction multi-modale (HTML, PDF natif, Tesseract OCR), anonymisation RGPD et géocodage BAN sur 5 communes du Grand Est.
+                </p>
               </div>
-              <h3 id="sae301-title" class="project-title">Observatoire des Décisions Municipales du Grand Est</h3>
-              <p class="project-desc">
-                Pipeline Python de collecte éthique, extraction multi-modale (HTML, PDF natif, Tesseract OCR), anonymisation RGPD et géocodage BAN sur 5 communes du Grand Est.
-              </p>
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn-primary-pill open-modal-btn"
+                  data-modal-target="modal-sae301"
+                >
+                  Voir le détail technique
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
-            <div class="project-actions">
-              <button
-                type="button"
-                class="btn btn-primary open-modal-btn"
-                data-modal-target="modal-sae301"
-              >
-                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  <line x1="11" y1="8" x2="11" y2="14"></line>
-                  <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-                Voir le pipeline &amp; audit qualité
-              </button>
-            </div>
-          </div>
 
-          <div class="tech-tags" aria-label="Technologies utilisées pour la SAÉ 3.01">
-            <span class="tag mono">Python</span>
-            <span class="tag mono">BeautifulSoup4</span>
-            <span class="tag mono">pdfplumber</span>
-            <span class="tag mono">Tesseract OCR</span>
-            <span class="tag mono">API BAN</span>
-          </div>
+            <div class="tech-tags" aria-label="Technologies SAÉ 3.01">
+              <span class="tag">Python</span>
+              <span class="tag">BeautifulSoup4</span>
+              <span class="tag">pdfplumber</span>
+              <span class="tag">Tesseract OCR</span>
+              <span class="tag">API BAN</span>
+            </div>
 
-          <div class="project-kpis-row" aria-label="Métriques clés SAÉ 3.01">
-            <div class="project-kpi">
-              <span class="project-kpi-val mono">551 décisions</span>
-              <span class="project-kpi-lbl">5 communes · 57 documents</span>
+            <div class="project-kpis-row" aria-label="Métriques clés SAÉ 3.01">
+              <div class="project-kpi">
+                <span class="project-kpi-val">551 décisions</span>
+                <span class="project-kpi-lbl">5 communes · 57 documents</span>
+              </div>
+              <div class="project-kpi">
+                <span class="project-kpi-val">75/75 tests</span>
+                <span class="project-kpi-lbl">Tests unitaires &amp; non-régression</span>
+              </div>
+              <div class="project-kpi">
+                <span class="project-kpi-val">3,6 % d'indéterminés</span>
+                <span class="project-kpi-lbl">25/25 contrôles qualité validés</span>
+              </div>
             </div>
-            <div class="project-kpi">
-              <span class="project-kpi-val mono">75/75 tests</span>
-              <span class="project-kpi-lbl">Tests unitaires &amp; non-régression</span>
-            </div>
-            <div class="project-kpi">
-              <span class="project-kpi-val mono accent-emerald">3,6 % d'indéterminés</span>
-              <span class="project-kpi-lbl">25/25 contrôles qualité validés</span>
-            </div>
-          </div>
 
-          <div class="project-visual-single">
             <div class="chart-card">
               <div class="chart-header">
                 <div>
                   <h4 class="chart-title">Décisions par commune &amp; statut</h4>
-                  <p class="chart-sub">Empilement par statut (<code class="inline-code">adoptee</code>, <code class="inline-code">annoncee_seulement</code>, etc.)</p>
+                  <p class="chart-sub">Répartition par statut (adoptée, annoncée seulement, inconnu, retirée/rejetée)</p>
                 </div>
-                <span class="mono chart-pill">n = 551</span>
+                <span class="chart-pill">n = 551</span>
               </div>
               <div class="chart-canvas-wrap">
                 <canvas id="chart-sae301-communes" aria-label="Graphique en barres empilées des décisions par commune et statut"></canvas>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Secondary Project: R Time Series (En cours) -->
-        <article class="project-card secondary-project compact-project" id="projet-r" aria-labelledby="r-title">
-          <div class="compact-project-row">
-            <div class="compact-project-main">
-              <div class="project-badges">
-                <span class="badge badge-amber mono">EN COURS · PROJET SECONDAIRE</span>
-                <span class="badge badge-neutral mono">Statistique &amp; Prévision</span>
+          <!-- Project 3: Secondary Project (R Time Series) -->
+          <article class="editorial-card project-card compact-project reveal" id="projet-r" data-category="r" aria-labelledby="r-title">
+            <div class="compact-project-row">
+              <div class="compact-project-main">
+                <p class="card-kicker">En cours · Statistique &amp; Prévision</p>
+                <h3 id="r-title" class="project-title">Prévision de séries temporelles sous R</h3>
+                <p class="project-desc">
+                  Analyse exploratoire, décomposition structurelle (brute, CVS, tendance, résidus) et comparaison de méthodes de lissage exponentiel (Holt-Winters).
+                </p>
               </div>
-              <h3 id="r-title" class="project-title">Prévision de séries temporelles sous R</h3>
-              <p class="project-desc">
-                Analyse exploratoire, décomposition structurelle (brute, CVS, tendance, résidus) et comparaison de méthodes de lissage exponentiel (Holt-Winters).
-              </p>
+              <div class="tech-tags compact-tags" aria-label="Technologies projet R">
+                <span class="tag">R</span>
+                <span class="tag">Séries temporelles</span>
+                <span class="tag">Décomposition CVS</span>
+                <span class="tag">Holt-Winters</span>
+              </div>
             </div>
-            <div class="tech-tags compact-tags" aria-label="Technologies utilisées pour le projet R">
-              <span class="tag mono">R</span>
-              <span class="tag mono">Séries temporelles</span>
-              <span class="tag mono">Décomposition CVS</span>
-              <span class="tag mono">Holt-Winters</span>
-            </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Skills Section -->
     <section class="section" id="competences" aria-labelledby="skills-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow mono">02 // COMPÉTENCES TECHNIQUES</span>
-          <h2 id="skills-heading" class="section-title">Socle Technique &amp; Méthodologique</h2>
+        <div class="section-header centered reveal">
+          <p class="eyebrow">SOCLE TECHNIQUE</p>
+          <h2 id="skills-heading" class="section-title">Compétences &amp; Outils</h2>
           <p class="section-lead">
-            Compétences opérationnelles mobilisées en projets académiques (SAÉ) et en double cursus Data / Mathématiques.
+            Savoir-faire mobilisés en projets académiques et en double cursus Science des Données &amp; Mathématiques.
           </p>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-card">
+        <div class="skills-grid reveal">
+          <article class="editorial-card skill-card">
             <div class="skill-card-head">
-              <span class="skill-icon mono" aria-hidden="true">&lt;/&gt;</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
               <h3>Programmation &amp; Data</h3>
             </div>
             <ul class="skill-list">
@@ -429,22 +338,33 @@
             </ul>
           </article>
 
-          <article class="skill-card">
+          <article class="editorial-card skill-card">
             <div class="skill-card-head">
-              <span class="skill-icon mono" aria-hidden="true">ETL</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
               <h3>Data Engineering &amp; SID</h3>
             </div>
             <ul class="skill-list">
-              <li><strong>Apache Hop :</strong> pipelines <code class="inline-code">.hpl</code>, workflows <code class="inline-code">.hwf</code>, CLI</li>
+              <li><strong>Apache Hop :</strong> pipelines .hpl, workflows .hwf, CLI</li>
               <li><strong>MariaDB :</strong> chargement en masse, gestion d'index</li>
               <li><strong>HeidiSQL :</strong> administration &amp; requêtage OLAP</li>
               <li><strong>Modélisation :</strong> schéma en étoile, SCD Type 1</li>
             </ul>
           </article>
 
-          <article class="skill-card">
+          <article class="editorial-card skill-card">
             <div class="skill-card-head">
-              <span class="skill-icon mono" aria-hidden="true">∑</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M18 9l-5 5-4-4-3 3"></path>
+                </svg>
+              </span>
               <h3>Maths &amp; Stats</h3>
             </div>
             <ul class="skill-list">
@@ -455,9 +375,16 @@
             </ul>
           </article>
 
-          <article class="skill-card">
+          <article class="editorial-card skill-card">
             <div class="skill-card-head">
-              <span class="skill-icon mono" aria-hidden="true">⚙</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </span>
               <h3>Outils &amp; Environnements</h3>
             </div>
             <ul class="skill-list">
@@ -471,21 +398,21 @@
       </div>
     </section>
 
-    <!-- Timeline, Languages & Interests Section -->
+    <!-- Timeline, Languages & Soft Skills Section -->
     <section class="section" id="parcours" aria-labelledby="timeline-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow mono">03 // PARCOURS &amp; PROFIL</span>
+        <div class="section-header centered reveal">
+          <p class="eyebrow">PARCOURS &amp; PROFIL</p>
           <h2 id="timeline-heading" class="section-title">Formation, Expériences &amp; Ouverture</h2>
         </div>
 
-        <div class="parcours-layout">
-          <div class="timeline-card">
+        <div class="parcours-layout reveal">
+          <div class="editorial-card timeline-card">
             <h3 class="subpanel-title">Parcours Académique &amp; Expériences</h3>
             <ol class="timeline">
               <li class="timeline-item">
                 <div class="timeline-marker" aria-hidden="true"></div>
-                <span class="timeline-date mono">2026 – Présent</span>
+                <span class="timeline-date">2026 – Présent</span>
                 <h4 class="timeline-role">BUT 2 Science des Données (parcours VCOD)</h4>
                 <p class="timeline-place">IUT de Metz · Metz</p>
                 <p class="timeline-detail">Visualisation, Conception d'Outils Décisionnels, Data Warehousing, Python &amp; statistique appliquée.</p>
@@ -493,7 +420,7 @@
 
               <li class="timeline-item">
                 <div class="timeline-marker" aria-hidden="true"></div>
-                <span class="timeline-date mono">2022 – 2026</span>
+                <span class="timeline-date">2022 – 2026</span>
                 <h4 class="timeline-role">Licence 2 Mathématiques</h4>
                 <p class="timeline-place">Université de Besançon · Besançon</p>
                 <p class="timeline-detail">Rigueur mathématique, algèbre linéaire, analyse, probabilités et modélisation formelle.</p>
@@ -501,7 +428,7 @@
 
               <li class="timeline-item">
                 <div class="timeline-marker" aria-hidden="true"></div>
-                <span class="timeline-date mono">2025</span>
+                <span class="timeline-date">2025</span>
                 <h4 class="timeline-role">Enseignant stagiaire</h4>
                 <p class="timeline-place">Lycée Louis Pasteur · Besançon</p>
                 <p class="timeline-detail">Observation pédagogique et transmission claire de concepts logiques et mathématiques.</p>
@@ -509,7 +436,7 @@
 
               <li class="timeline-item">
                 <div class="timeline-marker" aria-hidden="true"></div>
-                <span class="timeline-date mono">2024 – 2025</span>
+                <span class="timeline-date">2024 – 2025</span>
                 <h4 class="timeline-role">Employé polyvalent</h4>
                 <p class="timeline-place">Safran Market · Besançon</p>
                 <p class="timeline-detail">Gestion rigoureuse de la caisse, suivi des stocks, sens du service et autonomie quotidienne.</p>
@@ -518,162 +445,145 @@
           </div>
 
           <div class="complements-col">
-            <article class="info-card">
+            <article class="editorial-card info-card">
               <h3 class="subpanel-title">Langues</h3>
               <ul class="lang-list">
                 <li>
                   <span>Français</span>
-                  <span class="lang-level mono">Natif</span>
+                  <span class="lang-level">Natif</span>
                 </li>
                 <li>
                   <span>Dari</span>
-                  <span class="lang-level mono">Natif</span>
+                  <span class="lang-level">Natif</span>
                 </li>
                 <li>
                   <span>Anglais</span>
-                  <span class="lang-level mono">Professionnel avancé</span>
+                  <span class="lang-level">Professionnel avancé</span>
                 </li>
                 <li>
                   <span>Espagnol</span>
-                  <span class="lang-level mono">Intermédiaire</span>
+                  <span class="lang-level">Intermédiaire</span>
                 </li>
               </ul>
             </article>
 
-            <article class="info-card">
-              <h3 class="subpanel-title">Savoir-être (Soft Skills)</h3>
-              <div class="pill-wrap">
-                <span class="soft-pill">Sérieux</span>
-                <span class="soft-pill">Autonomie</span>
-                <span class="soft-pill">Adaptation</span>
-                <span class="soft-pill">Polyvalence</span>
-                <span class="soft-pill">Proactivité</span>
-              </div>
+            <article class="editorial-card info-card">
+              <h3 class="subpanel-title">Savoir-être</h3>
+              <p class="plain-text-block">
+                Sérieux · Autonomie · Capacité d'adaptation · Polyvalence · Proactivité
+              </p>
             </article>
 
-            <article class="info-card">
+            <article class="editorial-card info-card">
               <h3 class="subpanel-title">Centres d'intérêt</h3>
-              <div class="pill-wrap">
-                <span class="interest-pill">Football</span>
-                <span class="interest-pill">MMA</span>
-                <span class="interest-pill">Voyages (États-Unis, Canada, Suisse, Koweït)</span>
-                <span class="interest-pill">Randonnée</span>
-                <span class="interest-pill">Musculation</span>
-                <span class="interest-pill">Cinématographie &amp; séries télévisées</span>
-                <span class="interest-pill">Jeux vidéo</span>
-              </div>
+              <p class="plain-text-block">
+                Football · MMA · Randonnée · Musculation · Voyages (États-Unis, Canada, Suisse, Koweït) · Cinématographie &amp; séries · Jeux vidéo
+              </p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- FAQ Accordion & Warm Contact Callout Section -->
     <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow mono">04 // PRISE DE CONTACT</span>
-          <h2 id="contact-heading" class="section-title">Discutons de votre besoin de stage</h2>
-          <p class="section-lead">
-            Disponible pour un <strong>stage académique de 8 à 12 semaines à partir du 19 avril 2027</strong> en Data Analysis, BI ou Data Engineering (Mobilité Thionville / Metz / Grand Est / Luxembourg / France, Permis B).
-          </p>
+        <div class="section-header centered reveal">
+          <p class="eyebrow">EN SAVOIR PLUS &amp; CONTACT</p>
+          <h2 id="contact-heading" class="section-title">Questions fréquentes &amp; Prise de contact</h2>
         </div>
 
-        <div class="contact-grid">
-          <!-- Email Card -->
-          <article class="contact-card">
-            <div class="contact-card-top">
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </span>
-              <button
-                type="button"
-                class="btn btn-sm btn-secondary copy-email-btn"
-                data-email="safi.habibi9@etu.univ-lorraine.fr"
-                aria-label="Copier l'adresse email safi.habibi9@etu.univ-lorraine.fr"
-              >
-                Copier
-              </button>
+        <!-- Recruiter FAQ Accordion -->
+        <div class="faq-list reveal" aria-label="Questions utiles pour le recrutement">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span>Quelles sont vos disponibilités exactes pour le stage ?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>Je suis disponible pour un <strong>stage académique de 8 à 12 semaines à partir du 19 avril 2027</strong>, dans le cadre de ma 2ᵉ année de BUT Science des Données (IUT de Metz).</p>
             </div>
-            <h3 class="contact-label">Email</h3>
-            <a class="contact-value mono" href="mailto:safi.habibi9@etu.univ-lorraine.fr">
-              safi.habibi9@etu.univ-lorraine.fr
-            </a>
-          </article>
-
-          <!-- Phone Card -->
-          <a class="contact-card contact-card-link" href="tel:+33769635848">
-            <div class="contact-card-top">
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-              </span>
-              <span class="contact-arrow mono" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="contact-label">Téléphone</h3>
-            <span class="contact-value mono">+33 7 69 63 58 48</span>
-          </a>
-
-          <!-- LinkedIn Card -->
-          <a
-            class="contact-card contact-card-link"
-            href="https://linkedin.com/in/safi-habibi"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="contact-card-top">
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                  <rect x="2" y="9" width="4" height="12"></rect>
-                  <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-              </span>
-              <span class="contact-arrow mono" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="contact-label">LinkedIn</h3>
-            <span class="contact-value mono">linkedin.com/in/safi-habibi</span>
-          </a>
-
-          <!-- GitHub Card (Hydrated dynamically from ./data/projects-metrics.json) -->
-          <a
-            class="contact-card contact-card-link"
-            id="github-contact-card"
-            href="https://github.com/safi-habibi"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Profil GitHub @safi-habibi"
-          >
-            <div class="contact-card-top">
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
-              </span>
-              <span class="contact-arrow mono" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="contact-label">GitHub</h3>
-            <span class="contact-value mono" id="github-contact-label">@safi-habibi</span>
-          </a>
-        </div>
-
-        <div class="contact-cv-banner">
-          <div>
-            <h3>Consulter le CV complet (1 page)</h3>
-            <p>Format PDF vérifié, prêt pour transmission RH ou technique.</p>
           </div>
-          <a class="btn btn-primary" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
-            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Télécharger mon CV (PDF)
-          </a>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span>Quelle est votre zone de mobilité géographique ?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Titulaire du <strong>Permis B</strong> et basé entre Thionville/Hagondange et Besançon, je suis mobile sur le <strong>Grand Est (Metz, Thionville, Nancy, Strasbourg), le Luxembourg</strong> et plus largement en France.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span>Quel environnement technique maîtrisez-vous en autonomie ?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p><strong>Python</strong> (Pandas, NumPy, BeautifulSoup4, Requests), <strong>SQL &amp; MariaDB</strong> (modélisation en étoile, requêtage OLAP via HeidiSQL), <strong>Apache Hop</strong> (ETL, CLI), <strong>R</strong> (statistiques et séries temporelles), <strong>Git / GitHub</strong>, Excel et notions de Power BI.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span>Quels types de missions recherchez-vous ?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>Des missions en <strong>Data Analysis, Business Intelligence / Reporting</strong> ou <strong>Data Engineering</strong> : collecte et fiabilisation de données, automatisation ETL, construction d'entrepôts décisionnels, contrôles qualité et restitution claire d'indicateurs métier.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Warm Beige Contact Callout -->
+        <div class="contact-banner reveal">
+          <p class="eyebrow">STAGE · AVRIL 2027</p>
+          <h3 class="contact-banner-title">Discutons de votre besoin de stage</h3>
+          <p class="contact-banner-sub">
+            safi.habibi9@etu.univ-lorraine.fr · +33 7 69 63 58 48 · Thionville, France (Permis B)
+          </p>
+
+          <div class="contact-pills-row">
+            <a class="btn-outline-pill" href="tel:+33769635848">
+              Téléphone · +33 7 69 63 58 48
+            </a>
+
+            <button
+              type="button"
+              class="btn-primary-pill copy-email-btn"
+              data-email="safi.habibi9@etu.univ-lorraine.fr"
+              aria-label="Copier l'adresse email safi.habibi9@etu.univ-lorraine.fr"
+            >
+              Copier mon email
+            </button>
+
+            <a
+              class="btn-outline-pill"
+              href="https://linkedin.com/in/safi-habibi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+
+            <a
+              class="btn-outline-pill"
+              id="github-contact-card"
+              href="https://github.com/safi-habibi"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Profil GitHub @safi-habibi"
+            >
+              GitHub · <span id="github-contact-label">@safi-habibi</span> ↗
+            </a>
+          </div>
+
+          <div class="contact-cv-link-wrap">
+            <a class="link-arrow" href="./assets/CV_Safi_HABIBI.pdf" download="CV_Safi_HABIBI.pdf">
+              Télécharger mon CV complet (PDF · 1 page) <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -681,8 +591,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="footer-year">2026</span> Safi HABIBI — Thionville, France (Permis B).</p>
-      <p class="mono footer-meta">Site statique sans traceur · HTML5 / CSS3 / JS</p>
+      <p>© <span id="footer-year">2026</span> Safi HABIBI — Data Analyst &amp; Data Engineer Junior.</p>
+      <p class="footer-meta">Thionville, France · Permis B · Portfolio statique</p>
     </div>
   </footer>
 
@@ -698,11 +608,11 @@
     <div class="modal-panel">
       <div class="modal-header">
         <div>
-          <span class="mono modal-eyebrow">DEEP DIVE TECHNIQUE // SAÉ 3.02</span>
+          <p class="eyebrow modal-eyebrow">DEEP DIVE TECHNIQUE · SAÉ 3.02</p>
           <h2 id="modal-sae302-title" class="modal-title">Data Warehouse Prix des Carburants</h2>
         </div>
-        <button type="button" class="btn-icon modal-close" aria-label="Fermer la fenêtre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="modal-close" aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -711,7 +621,7 @@
 
       <div class="modal-tabs" role="tablist" aria-label="Sections techniques SAÉ 3.02">
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="sae302-tab-schema" data-tab="schema">
-          Architecture &amp; Schéma
+          Protocole &amp; Schéma
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="sae302-tab-sql" data-tab="sql">
           Extraits SQL réels
@@ -725,101 +635,68 @@
       </div>
 
       <div class="modal-body">
-        <!-- Tab 1: Architecture, OLAP & Star Schema -->
+        <!-- Tab 1: 4-step Protocol, OLAP & Star Schema -->
         <section class="tab-panel is-active" id="sae302-tab-schema" role="tabpanel">
-          <!-- Interactive SVG Architecture Diagram (SAÉ 3.02) -->
-          <div class="architecture-block modal-arch-block">
-            <div class="block-bar">
-              <h4 class="block-title">Architecture ETL &amp; Décisionnelle (cliquez sur une étape)</h4>
-              <span class="block-hint mono">Interactif · Clavier &amp; Souris</span>
+          <div class="protocol-section">
+            <div class="protocol-head">
+              <h4>Protocole d'intégration en 4 étapes</h4>
+              <span class="protocol-hint">Cliquez sur une étape pour voir le détail</span>
             </div>
 
-            <div class="diagram-scroll">
-              <svg
-                class="arch-svg"
-                viewBox="0 0 960 170"
-                role="group"
-                aria-label="Diagramme d'architecture SAÉ 3.02 : XML Open Data vers Apache Hop, MariaDB et Requêtes OLAP"
-              >
-                <defs>
-                  <marker id="arrow-sae302" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head" />
-                  </marker>
-                </defs>
+            <div class="protocol-grid">
+              <button type="button" class="protocol-card is-active" data-diagram="sae302" data-node-id="xml" aria-pressed="true">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 1</span>
+                <strong class="protocol-title">XML Open Data</strong>
+                <span class="protocol-sub">Flux 2024–2025 (~9 M bruts, 6 carburants)</span>
+              </button>
 
-                <!-- Connectors -->
-                <line x1="227" y1="85" x2="255" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
-                <line x1="475" y1="85" x2="503" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
-                <line x1="728" y1="85" x2="756" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
+              <button type="button" class="protocol-card" data-diagram="sae302" data-node-id="hop" aria-pressed="false">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 2</span>
+                <strong class="protocol-title">Apache Hop</strong>
+                <span class="protocol-sub">Pipelines .hpl / .hwf, lots 5 000, SCD1</span>
+              </button>
 
-                <!-- Node 1 -->
-                <g
-                  class="svg-node is-active"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="true"
-                  data-diagram="sae302"
-                  data-node-id="xml"
-                >
-                  <rect x="12" y="25" width="215" height="120" rx="12" class="svg-node-box" />
-                  <text x="28" y="54" class="svg-node-step">01 · SOURCE</text>
-                  <text x="28" y="80" class="svg-node-title">XML Open Data</text>
-                  <text x="28" y="102" class="svg-node-sub">(2024–2025)</text>
-                  <text x="28" y="126" class="svg-node-meta">~9 M bruts · 6 carburants</text>
-                </g>
+              <button type="button" class="protocol-card" data-diagram="sae302" data-node-id="mariadb" aria-pressed="false">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 3</span>
+                <strong class="protocol-title">MariaDB Étoile</strong>
+                <span class="protocol-sub">Cube v1 · 2 662 330 faits exacts</span>
+              </button>
 
-                <!-- Node 2 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae302"
-                  data-node-id="hop"
-                >
-                  <rect x="255" y="25" width="220" height="120" rx="12" class="svg-node-box" />
-                  <text x="271" y="54" class="svg-node-step">02 · ETL</text>
-                  <text x="271" y="80" class="svg-node-title">Apache Hop</text>
-                  <text x="271" y="102" class="svg-node-sub">Pipelines .hpl &amp; .hwf</text>
-                  <text x="271" y="126" class="svg-node-meta">Lots 5 000 · SCD Type 1</text>
-                </g>
-
-                <!-- Node 3 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae302"
-                  data-node-id="mariadb"
-                >
-                  <rect x="503" y="25" width="225" height="120" rx="12" class="svg-node-box" />
-                  <text x="519" y="54" class="svg-node-step">03 · WAREHOUSE</text>
-                  <text x="519" y="80" class="svg-node-title">MariaDB</text>
-                  <text x="519" y="102" class="svg-node-sub">Schéma en étoile (v1)</text>
-                  <text x="519" y="126" class="svg-node-meta">2 662 330 faits · 157,2 MiB</text>
-                </g>
-
-                <!-- Node 4 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae302"
-                  data-node-id="olap"
-                >
-                  <rect x="756" y="25" width="192" height="120" rx="12" class="svg-node-box" />
-                  <text x="772" y="54" class="svg-node-step">04 · ANALYSE</text>
-                  <text x="772" y="80" class="svg-node-title">Requêtes OLAP</text>
-                  <text x="772" y="102" class="svg-node-sub">HeidiSQL &amp; SQL</text>
-                  <text x="772" y="126" class="svg-node-meta">Régions · Autoroute</text>
-                </g>
-              </svg>
+              <button type="button" class="protocol-card" data-diagram="sae302" data-node-id="olap" aria-pressed="false">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <rect x="7" y="10" width="3" height="7"></rect>
+                    <rect x="12" y="6" width="3" height="11"></rect>
+                    <rect x="17" y="13" width="3" height="4"></rect>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 4</span>
+                <strong class="protocol-title">Requêtes OLAP</strong>
+                <span class="protocol-sub">HeidiSQL · Régions &amp; Autoroute</span>
+              </button>
             </div>
 
             <div class="inspector-panel" id="inspector-sae302" aria-live="polite">
-              <span class="inspector-badge mono" id="inspector-sae302-badge">01 · XML Open Data (2024–2025)</span>
+              <span class="inspector-badge" id="inspector-sae302-badge">ÉTAPE 1 · XML Open Data (2024–2025)</span>
               <p class="inspector-text" id="inspector-sae302-text">
                 Flux gouvernementaux annuels et journaliers (prix-carburants.gouv.fr) totalisant environ 9 millions d'enregistrements XML bruts sur 2024–2025, couvrant jusqu'à 9 726 stations actives/an et 6 carburants (Gazole, SP95, SP98, E10, E85, GPLc).
               </p>
@@ -830,9 +707,9 @@
             <div class="stat-compare-item">
               <div class="stat-compare-head">
                 <span>Surcoût autoroute — Gazole</span>
-                <strong class="mono accent-amber">+16,5 cts/L</strong>
+                <strong>+16,5 cts/L</strong>
               </div>
-              <p class="stat-compare-detail mono">
+              <p class="stat-compare-detail">
                 Sur autoroute : 1,835 €/L · Hors autoroute : 1,670 €/L
               </p>
             </div>
@@ -840,9 +717,9 @@
             <div class="stat-compare-item">
               <div class="stat-compare-head">
                 <span>Surcoût autoroute — SP98</span>
-                <strong class="mono accent-amber">+17,5 cts/L</strong>
+                <strong>+17,5 cts/L</strong>
               </div>
-              <p class="stat-compare-detail mono">
+              <p class="stat-compare-detail">
                 Sur autoroute : 2,015 €/L · Hors autoroute : 1,840 €/L
               </p>
             </div>
@@ -850,9 +727,9 @@
             <div class="stat-compare-item">
               <div class="stat-compare-head">
                 <span>Extrêmes régionaux (Gazole)</span>
-                <strong class="mono accent-cyan">1,780 vs 1,644 €/L</strong>
+                <strong>1,780 vs 1,644 €/L</strong>
               </div>
-              <p class="stat-compare-detail mono">
+              <p class="stat-compare-detail">
                 Corse (1,780) · IDF (1,733) · Grand Est (1,680) · Bretagne (1,644)
               </p>
             </div>
@@ -876,31 +753,31 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="mono">f_prixCarburant</td>
+                  <td><strong>f_prixCarburant</strong></td>
                   <td>Table de faits</td>
-                  <td class="mono">PK (idDate, idStation)</td>
-                  <td class="mono"><strong>2 662 330</strong> lignes</td>
-                  <td>157,2 MiB · 2024 : 1 273 993 · 2025 : 1 388 337. <em>HeidiSQL affiche l'estimation statistique InnoDB (~2 653 802).</em></td>
+                  <td>PK (idDate, idStation)</td>
+                  <td><strong>2 662 330</strong> lignes</td>
+                  <td>157,2 MiB · 2024 : 1 273 993 · 2025 : 1 388 337. <em>HeidiSQL affiche l'estimation InnoDB (~2 653 802).</em></td>
                 </tr>
                 <tr>
-                  <td class="mono">d_Station</td>
+                  <td><strong>d_Station</strong></td>
                   <td>Dimension</td>
-                  <td class="mono">PK idStation</td>
-                  <td class="mono">14 303</td>
+                  <td>PK idStation</td>
+                  <td>14 303</td>
                   <td>SCD Type 1 (Insert/Update) · 9 557 actives (2024), 9 726 (2025) · géographie &amp; autoroute.</td>
                 </tr>
                 <tr>
-                  <td class="mono">d_Date</td>
+                  <td><strong>d_Date</strong></td>
                   <td>Dimension</td>
-                  <td class="mono">PK idDate</td>
-                  <td class="mono">731</td>
+                  <td>PK idDate</td>
+                  <td>731</td>
                   <td>Calendrier complet 2024–2025 (mois, année, jour de semaine, numéro semaine, weekEnd).</td>
                 </tr>
                 <tr>
-                  <td class="mono">d_carburant</td>
+                  <td><strong>d_carburant</strong></td>
                   <td>Auxiliaire</td>
-                  <td class="mono">—</td>
-                  <td class="mono">6</td>
+                  <td>—</td>
+                  <td>6</td>
                   <td>Table de référence sans FK dans Cube v1.</td>
                 </tr>
               </tbody>
@@ -937,7 +814,7 @@
         <!-- Tab 3: Hop CLI & SCD1 -->
         <section class="tab-panel" id="sae302-tab-cli" role="tabpanel" hidden>
           <div class="modal-two-col">
-            <div class="info-card">
+            <div class="info-card-soft">
               <h4>2 Cas d'usage industriels</h4>
               <ul class="clean-list" id="sae302-use-cases">
                 <li><strong>Initialisation globale 2024–2025 :</strong> exécution DDL (<code class="inline-code">DROP/CREATE</code>), peuplement des dimensions puis chargement de la table de faits par lots de <strong>5 000 lignes</strong>.</li>
@@ -945,7 +822,7 @@
               </ul>
             </div>
 
-            <div class="info-card">
+            <div class="info-card-soft">
               <h4>Portabilité &amp; Sécurité de configuration</h4>
               <ul class="clean-list">
                 <li><strong>Chemins relatifs :</strong> utilisation systématique de <code class="inline-code">${PROJECT_HOME}</code> dans les workflows <code class="inline-code">.hwf</code> et pipelines <code class="inline-code">.hpl</code>.</li>
@@ -972,7 +849,7 @@
 
             <figure class="gallery-item">
               <img src="./assets/sae302-heidisql-tables.png" alt="HeidiSQL montrant les tables du schéma en étoile dans MariaDB" loading="lazy">
-              <figcaption><strong>Schéma MariaDB dans HeidiSQL :</strong> vue des tables et volumétries. <em>Note :</em> HeidiSQL affiche l'estimation statistique InnoDB (<code class="inline-code">2 653 802</code> lignes pour <code class="inline-code">f_prixCarburant</code>), alors que le <code class="inline-code">COUNT(*)</code> exact est de <strong>2 662 330</strong> lignes.</figcaption>
+              <figcaption><strong>Schéma MariaDB dans HeidiSQL :</strong> vue des tables et volumétries. <em>Note :</em> HeidiSQL affiche l'estimation InnoDB (<code class="inline-code">2 653 802</code> lignes pour <code class="inline-code">f_prixCarburant</code>), contre <strong>2 662 330</strong> lignes en <code class="inline-code">COUNT(*)</code> exact.</figcaption>
             </figure>
 
             <figure class="gallery-item">
@@ -1012,11 +889,11 @@
     <div class="modal-panel">
       <div class="modal-header">
         <div>
-          <span class="mono modal-eyebrow">DEEP DIVE TECHNIQUE // SAÉ 3.01</span>
+          <p class="eyebrow modal-eyebrow">DEEP DIVE TECHNIQUE · SAÉ 3.01</p>
           <h2 id="modal-sae301-title" class="modal-title">Observatoire des Décisions Municipales du Grand Est</h2>
         </div>
-        <button type="button" class="btn-icon modal-close" aria-label="Fermer la fenêtre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="modal-close" aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -1025,7 +902,7 @@
 
       <div class="modal-tabs" role="tablist" aria-label="Sections techniques SAÉ 3.01">
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="sae301-tab-challenges" data-tab="challenges">
-          Pipeline &amp; Défis
+          Protocole &amp; Défis
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="sae301-tab-quality" data-tab="quality">
           Qualité, BAN &amp; Thèmes
@@ -1039,118 +916,66 @@
       </div>
 
       <div class="modal-body">
-        <!-- Tab 1: Pipeline & Challenges -->
+        <!-- Tab 1: 4-step Protocol & Ethical Challenges -->
         <section class="tab-panel is-active" id="sae301-tab-challenges" role="tabpanel">
-          <!-- Interactive SVG Pipeline Diagram (SAÉ 3.01) -->
-          <div class="architecture-block modal-arch-block">
-            <div class="block-bar">
-              <h4 class="block-title">Pipeline de Collecte &amp; Qualification (cliquez sur une étape)</h4>
-              <span class="block-hint mono">Interactif · Clavier &amp; Souris</span>
+          <div class="protocol-section">
+            <div class="protocol-head">
+              <h4>Protocole de collecte &amp; qualification en 4 étapes</h4>
+              <span class="protocol-hint">Cliquez sur une étape pour voir le détail</span>
             </div>
 
-            <div class="diagram-scroll">
-              <svg
-                class="arch-svg"
-                viewBox="0 0 1110 170"
-                role="group"
-                aria-label="Diagramme du pipeline SAÉ 3.01 : Sites Mairies vers PoliteSession, Extraction OCR, Déduplication BAN et 75 Tests, puis CSV et Corpus JSONL"
-              >
-                <defs>
-                  <marker id="arrow-sae301" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head" />
-                  </marker>
-                </defs>
+            <div class="protocol-grid">
+              <button type="button" class="protocol-card is-active" data-diagram="sae301" data-node-id="sources" aria-pressed="true">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 1</span>
+                <strong class="protocol-title">Sources Mairies</strong>
+                <span class="protocol-sub">5 communes · 57 documents (HTML/PDF)</span>
+              </button>
 
-                <!-- Connectors -->
-                <line x1="205" y1="85" x2="228" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
-                <line x1="433" y1="85" x2="456" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
-                <line x1="654" y1="85" x2="677" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
-                <line x1="882" y1="85" x2="905" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
+              <button type="button" class="protocol-card" data-diagram="sae301" data-node-id="polite" aria-pressed="false">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 2</span>
+                <strong class="protocol-title">PoliteSession</strong>
+                <span class="protocol-sub">robots.txt, cache SHA-256 &amp; mode manuel</span>
+              </button>
 
-                <!-- Node 1 -->
-                <g
-                  class="svg-node is-active"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="true"
-                  data-diagram="sae301"
-                  data-node-id="sources"
-                >
-                  <rect x="10" y="25" width="195" height="120" rx="12" class="svg-node-box" />
-                  <text x="26" y="52" class="svg-node-step">01 · SOURCES</text>
-                  <text x="26" y="78" class="svg-node-title">Sites Mairies</text>
-                  <text x="26" y="100" class="svg-node-sub">HTML / PDF / Scans</text>
-                  <text x="26" y="124" class="svg-node-meta">5 communes · 57 docs</text>
-                </g>
+              <button type="button" class="protocol-card" data-diagram="sae301" data-node-id="extract" aria-pressed="false">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 3</span>
+                <strong class="protocol-title">Extraction &amp; OCR</strong>
+                <span class="protocol-sub">pdfplumber &amp; Tesseract (1 304 pages)</span>
+              </button>
 
-                <!-- Node 2 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="polite"
-                >
-                  <rect x="228" y="25" width="205" height="120" rx="12" class="svg-node-box" />
-                  <text x="244" y="52" class="svg-node-step">02 · ÉTHIQUE</text>
-                  <text x="244" y="78" class="svg-node-title">PoliteSession</text>
-                  <text x="244" y="100" class="svg-node-sub">robots.txt + SHA-256</text>
-                  <text x="244" y="124" class="svg-node-meta">Cache &amp; mode manuel</text>
-                </g>
-
-                <!-- Node 3 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="extract"
-                >
-                  <rect x="456" y="25" width="198" height="120" rx="12" class="svg-node-box" />
-                  <text x="472" y="52" class="svg-node-step">03 · PARSING</text>
-                  <text x="472" y="78" class="svg-node-title">Extraction &amp; OCR</text>
-                  <text x="472" y="100" class="svg-node-sub">pdfplumber + Tesseract</text>
-                  <text x="472" y="124" class="svg-node-meta">1 304 pages analysées</text>
-                </g>
-
-                <!-- Node 4 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="qualite"
-                >
-                  <rect x="677" y="25" width="205" height="120" rx="12" class="svg-node-box" />
-                  <text x="693" y="52" class="svg-node-step">04 · QUALITÉ</text>
-                  <text x="693" y="78" class="svg-node-title">BAN &amp; 75 Tests</text>
-                  <text x="693" y="100" class="svg-node-sub">Dédup · RGPD · Kappa</text>
-                  <text x="693" y="124" class="svg-node-meta">75/75 tests · 25/25 QC</text>
-                </g>
-
-                <!-- Node 5 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="outputs"
-                >
-                  <rect x="905" y="25" width="195" height="120" rx="12" class="svg-node-box" />
-                  <text x="921" y="52" class="svg-node-step">05 · LIVRABLES</text>
-                  <text x="921" y="78" class="svg-node-title">CSV &amp; JSONL</text>
-                  <text x="921" y="100" class="svg-node-sub">Corpus structuré</text>
-                  <text x="921" y="124" class="svg-node-meta">551 déc. · 2 638 mont.</text>
-                </g>
-              </svg>
+              <button type="button" class="protocol-card" data-diagram="sae301" data-node-id="qualite" aria-pressed="false">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="protocol-step">ÉTAPE 4</span>
+                <strong class="protocol-title">BAN, Tests &amp; Exports</strong>
+                <span class="protocol-sub">RGPD, 75/75 tests · CSV &amp; JSONL</span>
+              </button>
             </div>
 
             <div class="inspector-panel" id="inspector-sae301" aria-live="polite">
-              <span class="inspector-badge mono" id="inspector-sae301-badge">01 · Sites Mairies (HTML / PDF / Scans)</span>
+              <span class="inspector-badge" id="inspector-sae301-badge">ÉTAPE 1 · Sites Mairies (HTML / PDF / Scans)</span>
               <p class="inspector-text" id="inspector-sae301-text">
                 Collecte couvrant 5 communes du Grand Est sur l'année 2025 : Vandœuvre-lès-Nancy (159 décisions), Sarreguemines (138), Bischheim (112), Reims (100) et Haguenau (42), réparties sur 57 documents officiels.
               </p>
@@ -1158,14 +983,14 @@
           </div>
 
           <div class="modal-two-col">
-            <div class="info-card">
+            <div class="info-card-soft">
               <h4>Gestion éthique anti-bot (Reims)</h4>
               <p>
                 Le portail municipal de <strong>Reims</strong> bloquant l'automatisation via <code class="inline-code">robots.txt</code> / protection anti-bot, le scraper <code class="inline-code">PoliteSession</code> respecte strictement l'interdiction sans contournement. La commune est intégrée via un dépôt manuel traçable (<code class="inline-code">collection_mode=manuel</code>) produisant <strong>100 décisions</strong> au statut <code class="inline-code">annoncee_seulement</code> (ordres du jour).
               </p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card-soft">
               <h4>OCR sur PDF scannés (Sarreguemines)</h4>
               <p>
                 Plusieurs délibérations de <strong>Sarreguemines</strong> étant publiées sous forme d'images scannées sans couche texte, le pipeline bascule automatiquement vers <strong>Tesseract OCR (<code class="inline-code">fra</code>)</strong> avec cache disque SHA-256 : <strong>137 décisions</strong> extraites par OCR sur <strong>1 304 pages</strong> analysées au total (contre 372 via texte PDF natif et 42 via HTML pour Haguenau).
@@ -1183,19 +1008,19 @@
         <section class="tab-panel" id="sae301-tab-quality" role="tabpanel" hidden>
           <div class="kpi-mini-grid">
             <div class="kpi-mini">
-              <span class="mono kpi-mini-val">75 / 75</span>
+              <span class="kpi-mini-val">75 / 75</span>
               <span class="kpi-mini-lbl">Tests unitaires &amp; non-régression</span>
             </div>
             <div class="kpi-mini">
-              <span class="mono kpi-mini-val">25 / 25</span>
+              <span class="kpi-mini-val">25 / 25</span>
               <span class="kpi-mini-lbl">Contrôles qualité automatisés</span>
             </div>
             <div class="kpi-mini">
-              <span class="mono kpi-mini-val">2 638</span>
+              <span class="kpi-mini-val">2 638</span>
               <span class="kpi-mini-lbl">Montants extraits (0,01 € → 53,57 M€)</span>
             </div>
             <div class="kpi-mini">
-              <span class="mono kpi-mini-val">33,6 %</span>
+              <span class="kpi-mini-val">33,6 %</span>
               <span class="kpi-mini-lbl">Géocodage BAN lieux cités (95/283)</span>
             </div>
           </div>
@@ -1204,16 +1029,16 @@
             <div class="chart-header">
               <div>
                 <h4 class="chart-title">Répartition par thème principal</h4>
-                <p class="chart-sub">Top thèmes + taux résiduel <code class="inline-code">INDETERMINE</code> maîtrisé à <strong>3,6 %</strong> (20/551)</p>
+                <p class="chart-sub">Top thèmes + taux résiduel INDETERMINE maîtrisé à <strong>3,6 %</strong> (20/551)</p>
               </div>
-              <span class="mono chart-pill">17 thèmes</span>
+              <span class="chart-pill">17 thèmes</span>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="chart-sae301-themes" aria-label="Graphique des thèmes principaux des décisions municipales"></canvas>
             </div>
           </div>
 
-          <div class="info-card">
+          <div class="info-card-soft">
             <h4>Précision sur la suite de tests &amp; le géocodage BAN</h4>
             <ul class="clean-list">
               <li><strong>75/75 tests réussis :</strong> exécution complète du notebook final (<code class="inline-code">SAE301_binome02_decisions_municipales.ipynb</code>), incluant les tests de base et les tests de non-régression M1 (actualisant le jalon initial de 72 tests).</li>
@@ -1245,12 +1070,12 @@
                 </tr>
               </thead>
               <tbody id="sae301-accuracy-tbody">
-                <tr><td class="mono">date</td><td class="mono">46</td><td class="mono">46</td><td class="mono">100,0 %</td></tr>
-                <tr><td class="mono">titre</td><td class="mono">46</td><td class="mono">39</td><td class="mono">84,8 %</td></tr>
-                <tr><td class="mono">vote</td><td class="mono">46</td><td class="mono">35</td><td class="mono">76,1 %</td></tr>
-                <tr><td class="mono">page</td><td class="mono">46</td><td class="mono">33</td><td class="mono">71,7 %</td></tr>
-                <tr><td class="mono">theme</td><td class="mono">46</td><td class="mono">30</td><td class="mono">65,2 %</td></tr>
-                <tr><td class="mono">statut</td><td class="mono">46</td><td class="mono">16</td><td class="mono">34,8 %</td></tr>
+                <tr><td>date</td><td>46</td><td>46</td><td>100,0 %</td></tr>
+                <tr><td>titre</td><td>46</td><td>39</td><td>84,8 %</td></tr>
+                <tr><td>vote</td><td>46</td><td>35</td><td>76,1 %</td></tr>
+                <tr><td>page</td><td>46</td><td>33</td><td>71,7 %</td></tr>
+                <tr><td>theme</td><td>46</td><td>30</td><td>65,2 %</td></tr>
+                <tr><td>statut</td><td>46</td><td>16</td><td>34,8 %</td></tr>
               </tbody>
             </table>
           </div>
@@ -1274,7 +1099,7 @@
     </div>
   </div>
 
-  <!-- Non-blocking Toast -->
+  <!-- Subtle Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     <span class="toast-dot" aria-hidden="true"></span>
     <span id="toast-message">Email copié dans le presse-papiers</span>

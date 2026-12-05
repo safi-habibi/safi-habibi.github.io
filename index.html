@@ -220,7 +220,7 @@
           <article class="kpi-card">
             <span class="kpi-value mono" id="kpi-unit-tests">75/75</span>
             <span class="kpi-label">Tests unitaires &amp; non-régression</span>
-            <span class="kpi-sub mono">Python · Cellule 78</span>
+            <span class="kpi-sub mono">Python · Pipeline validé</span>
           </article>
           <article class="kpi-card">
             <span class="kpi-value mono" id="kpi-quality-checks">25/25</span>
@@ -249,11 +249,10 @@
               <div class="project-badges">
                 <span class="badge badge-primary mono">SAÉ 3.02 · PROJET PHARE</span>
                 <span class="badge badge-emerald mono">Data Warehouse &amp; ETL</span>
-                <span class="badge badge-neutral mono">2026 · Binôme Safi &amp; Naïm</span>
               </div>
               <h3 id="sae302-title" class="project-title">Data Warehouse Prix des Carburants (France 2024–2025)</h3>
               <p class="project-desc">
-                Conception et industrialisation d'un entrepôt de données décisionnel sous <strong>MariaDB</strong> alimenté par <strong>Apache Hop</strong> à partir des flux XML Open Data (~9 M d'enregistrements bruts sur 2 ans) : initialisation historique par lots de 5 000 lignes et mise à jour incrémentale journalière en <strong>SCD Type 1</strong>.
+                Entrepôt décisionnel <strong>MariaDB</strong> alimenté par <strong>Apache Hop</strong> depuis les flux XML Open Data (~9 M bruts) : initialisation par lots de 5 000 lignes et incrémental <strong>SCD Type 1</strong>.
               </p>
             </div>
             <div class="project-actions">
@@ -268,178 +267,45 @@
                   <line x1="11" y1="8" x2="11" y2="14"></line>
                   <line x1="8" y1="11" x2="14" y2="11"></line>
                 </svg>
-                Deep Dive Technique
+                Voir l'architecture ETL &amp; extraits SQL
               </button>
             </div>
           </div>
 
           <div class="tech-tags" aria-label="Technologies utilisées pour la SAÉ 3.02">
-            <span class="tag mono">Apache Hop (.hpl / .hwf)</span>
+            <span class="tag mono">Apache Hop</span>
             <span class="tag mono">MariaDB</span>
             <span class="tag mono">HeidiSQL</span>
-            <span class="tag mono">SQL (DDL &amp; OLAP)</span>
-            <span class="tag mono">XML Open Data</span>
+            <span class="tag mono">SQL (OLAP)</span>
             <span class="tag mono">SCD Type 1</span>
           </div>
 
-          <!-- Interactive SVG Architecture Diagram (SAÉ 3.02) -->
-          <div class="architecture-block">
-            <div class="block-bar">
-              <h4 class="block-title">Architecture ETL &amp; Décisionnelle (cliquez sur une étape)</h4>
-              <span class="block-hint mono">Interactif · Clavier &amp; Souris</span>
+          <div class="project-kpis-row" aria-label="Métriques clés SAÉ 3.02">
+            <div class="project-kpi">
+              <span class="project-kpi-val mono">2,66 M relevés</span>
+              <span class="project-kpi-lbl">Table de faits <code class="inline-code">f_prixCarburant</code></span>
             </div>
-
-            <div class="diagram-scroll">
-              <svg
-                class="arch-svg"
-                viewBox="0 0 960 170"
-                role="group"
-                aria-label="Diagramme d'architecture SAÉ 3.02 : XML Open Data vers Apache Hop, MariaDB et Requêtes OLAP"
-              >
-                <defs>
-                  <marker id="arrow-sae302" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head" />
-                  </marker>
-                </defs>
-
-                <!-- Connectors -->
-                <line x1="227" y1="85" x2="255" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
-                <line x1="475" y1="85" x2="503" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
-                <line x1="728" y1="85" x2="756" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
-
-                <!-- Node 1 -->
-                <g
-                  class="svg-node is-active"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="true"
-                  data-diagram="sae302"
-                  data-node-id="xml"
-                >
-                  <rect x="12" y="25" width="215" height="120" rx="12" class="svg-node-box" />
-                  <text x="28" y="54" class="svg-node-step">01 · SOURCE</text>
-                  <text x="28" y="80" class="svg-node-title">XML Open Data</text>
-                  <text x="28" y="102" class="svg-node-sub">(2024–2025)</text>
-                  <text x="28" y="126" class="svg-node-meta">~9 M bruts · 6 carburants</text>
-                </g>
-
-                <!-- Node 2 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae302"
-                  data-node-id="hop"
-                >
-                  <rect x="255" y="25" width="220" height="120" rx="12" class="svg-node-box" />
-                  <text x="271" y="54" class="svg-node-step">02 · ETL</text>
-                  <text x="271" y="80" class="svg-node-title">Apache Hop</text>
-                  <text x="271" y="102" class="svg-node-sub">Pipelines .hpl &amp; .hwf</text>
-                  <text x="271" y="126" class="svg-node-meta">Lots 5 000 · SCD Type 1</text>
-                </g>
-
-                <!-- Node 3 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae302"
-                  data-node-id="mariadb"
-                >
-                  <rect x="503" y="25" width="225" height="120" rx="12" class="svg-node-box" />
-                  <text x="519" y="54" class="svg-node-step">03 · WAREHOUSE</text>
-                  <text x="519" y="80" class="svg-node-title">MariaDB</text>
-                  <text x="519" y="102" class="svg-node-sub">Schéma en étoile (v1)</text>
-                  <text x="519" y="126" class="svg-node-meta">2 662 330 faits · 157,2 MiB</text>
-                </g>
-
-                <!-- Node 4 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae302"
-                  data-node-id="olap"
-                >
-                  <rect x="756" y="25" width="192" height="120" rx="12" class="svg-node-box" />
-                  <text x="772" y="54" class="svg-node-step">04 · ANALYSE</text>
-                  <text x="772" y="80" class="svg-node-title">Requêtes OLAP</text>
-                  <text x="772" y="102" class="svg-node-sub">HeidiSQL &amp; SQL</text>
-                  <text x="772" y="126" class="svg-node-meta">Régions · Autoroute</text>
-                </g>
-              </svg>
+            <div class="project-kpi">
+              <span class="project-kpi-val mono">~9 700 stations/an</span>
+              <span class="project-kpi-lbl">9 557 en 2024 · 9 726 en 2025</span>
             </div>
-
-            <div class="inspector-panel" id="inspector-sae302" aria-live="polite">
-              <span class="inspector-badge mono" id="inspector-sae302-badge">01 · XML Open Data (2024–2025)</span>
-              <p class="inspector-text" id="inspector-sae302-text">
-                Flux gouvernementaux annuels et journaliers (prix-carburants.gouv.fr) totalisant environ 9 millions d'enregistrements XML bruts sur 2024–2025, couvrant jusqu'à 9 726 stations actives/an et 6 carburants (Gazole, SP95, SP98, E10, E85, GPLc).
-              </p>
+            <div class="project-kpi">
+              <span class="project-kpi-val mono accent-amber">+17 cts/L sur autoroute</span>
+              <span class="project-kpi-lbl">+16,5 cts Gazole · +17,5 cts SP98</span>
             </div>
           </div>
 
-          <!-- SAÉ 3.02 Chart + OLAP Insights Grid -->
-          <div class="project-analytics-grid">
+          <div class="project-visual-single">
             <div class="chart-card">
               <div class="chart-header">
                 <div>
                   <h4 class="chart-title">Évolution mensuelle moyenne : Gazole vs SP98 (2024–2025)</h4>
-                  <p class="chart-sub">24 mois agrégés depuis <code class="inline-code">f_prixCarburant</code> (2 662 330 relevés exacts)</p>
+                  <p class="chart-sub">24 mois agrégés depuis <code class="inline-code">f_prixCarburant</code></p>
                 </div>
                 <span class="mono chart-pill">€/L TTC</span>
               </div>
               <div class="chart-canvas-wrap">
                 <canvas id="chart-sae302-trend" aria-label="Graphique de l'évolution mensuelle des prix du Gazole et du SP98 entre 2024 et 2025"></canvas>
-              </div>
-            </div>
-
-            <div class="insights-card">
-              <h4 class="chart-title">Résultats OLAP clés &amp; Captures</h4>
-
-              <div class="stat-compare-list">
-                <div class="stat-compare-item">
-                  <div class="stat-compare-head">
-                    <span>Surcoût autoroute — Gazole</span>
-                    <strong class="mono accent-amber">+16,5 cts/L</strong>
-                  </div>
-                  <p class="stat-compare-detail mono">
-                    Sur autoroute : 1,835 €/L · Hors autoroute : 1,670 €/L
-                  </p>
-                </div>
-
-                <div class="stat-compare-item">
-                  <div class="stat-compare-head">
-                    <span>Surcoût autoroute — SP98</span>
-                    <strong class="mono accent-amber">+17,5 cts/L</strong>
-                  </div>
-                  <p class="stat-compare-detail mono">
-                    Sur autoroute : 2,015 €/L · Hors autoroute : 1,840 €/L
-                  </p>
-                </div>
-
-                <div class="stat-compare-item">
-                  <div class="stat-compare-head">
-                    <span>Extrêmes régionaux (Gazole)</span>
-                    <strong class="mono accent-cyan">1,780 vs 1,644 €/L</strong>
-                  </div>
-                  <p class="stat-compare-detail mono">
-                    Corse (1,780) · Île-de-France (1,733) · Grand Est (1,680) · Bretagne (1,644)
-                  </p>
-                </div>
-              </div>
-
-              <div class="preview-thumbs">
-                <button type="button" class="thumb-btn open-modal-btn" data-modal-target="modal-sae302" data-modal-tab="screenshots">
-                  <img src="./assets/sae302-workflow.png" alt="Workflow global Apache Hop w_chargement_global.hwf" loading="lazy">
-                  <span class="thumb-caption mono">Workflow Hop (.hwf)</span>
-                </button>
-                <button type="button" class="thumb-btn open-modal-btn" data-modal-target="modal-sae302" data-modal-tab="screenshots">
-                  <img src="./assets/sae302-heidisql-tables.png" alt="Tables MariaDB du schéma en étoile dans HeidiSQL" loading="lazy">
-                  <span class="thumb-caption mono">HeidiSQL · Étoile</span>
-                </button>
               </div>
             </div>
           </div>
@@ -452,11 +318,10 @@
               <div class="project-badges">
                 <span class="badge badge-primary mono">SAÉ 3.01 · PROJET PHARE</span>
                 <span class="badge badge-emerald mono">Scraping Éthique, OCR &amp; Qualité</span>
-                <span class="badge badge-neutral mono">2026 · Binôme Safi &amp; Naïm</span>
               </div>
               <h3 id="sae301-title" class="project-title">Observatoire des Décisions Municipales du Grand Est</h3>
               <p class="project-desc">
-                Pipeline complet de collecte, d'extraction multi-modale (HTML, PDF natif, OCR Tesseract) et de qualification de <strong>551 décisions</strong> issues de 5 communes du Grand Est (période 2025), avec anonymisation RGPD, géocodage via l'API BAN, audit humain croisé et <strong>75/75 tests unitaires</strong> validés.
+                Pipeline Python de collecte éthique, extraction multi-modale (HTML, PDF natif, Tesseract OCR), anonymisation RGPD et géocodage BAN sur 5 communes du Grand Est.
               </p>
             </div>
             <div class="project-actions">
@@ -471,7 +336,7 @@
                   <line x1="11" y1="8" x2="11" y2="14"></line>
                   <line x1="8" y1="11" x2="14" y2="11"></line>
                 </svg>
-                Deep Dive Technique
+                Voir le pipeline &amp; audit qualité
               </button>
             </div>
           </div>
@@ -480,129 +345,26 @@
             <span class="tag mono">Python</span>
             <span class="tag mono">BeautifulSoup4</span>
             <span class="tag mono">pdfplumber</span>
-            <span class="tag mono">Tesseract OCR (fra)</span>
+            <span class="tag mono">Tesseract OCR</span>
             <span class="tag mono">API BAN</span>
-            <span class="tag mono">RGPD &amp; 75 Tests</span>
           </div>
 
-          <!-- Interactive SVG Pipeline Diagram (SAÉ 3.01) -->
-          <div class="architecture-block">
-            <div class="block-bar">
-              <h4 class="block-title">Pipeline de Collecte &amp; Qualification (cliquez sur une étape)</h4>
-              <span class="block-hint mono">Interactif · Clavier &amp; Souris</span>
+          <div class="project-kpis-row" aria-label="Métriques clés SAÉ 3.01">
+            <div class="project-kpi">
+              <span class="project-kpi-val mono">551 décisions</span>
+              <span class="project-kpi-lbl">5 communes · 57 documents</span>
             </div>
-
-            <div class="diagram-scroll">
-              <svg
-                class="arch-svg"
-                viewBox="0 0 1110 170"
-                role="group"
-                aria-label="Diagramme du pipeline SAÉ 3.01 : Sites Mairies vers PoliteSession, Extraction OCR, Déduplication BAN et 75 Tests, puis CSV et Corpus JSONL"
-              >
-                <defs>
-                  <marker id="arrow-sae301" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head" />
-                  </marker>
-                </defs>
-
-                <!-- Connectors -->
-                <line x1="205" y1="85" x2="228" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
-                <line x1="433" y1="85" x2="456" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
-                <line x1="654" y1="85" x2="677" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
-                <line x1="882" y1="85" x2="905" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
-
-                <!-- Node 1 -->
-                <g
-                  class="svg-node is-active"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="true"
-                  data-diagram="sae301"
-                  data-node-id="sources"
-                >
-                  <rect x="10" y="25" width="195" height="120" rx="12" class="svg-node-box" />
-                  <text x="26" y="52" class="svg-node-step">01 · SOURCES</text>
-                  <text x="26" y="78" class="svg-node-title">Sites Mairies</text>
-                  <text x="26" y="100" class="svg-node-sub">HTML / PDF / Scans</text>
-                  <text x="26" y="124" class="svg-node-meta">5 communes · 57 docs</text>
-                </g>
-
-                <!-- Node 2 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="polite"
-                >
-                  <rect x="228" y="25" width="205" height="120" rx="12" class="svg-node-box" />
-                  <text x="244" y="52" class="svg-node-step">02 · ÉTHIQUE</text>
-                  <text x="244" y="78" class="svg-node-title">PoliteSession</text>
-                  <text x="244" y="100" class="svg-node-sub">robots.txt + SHA-256</text>
-                  <text x="244" y="124" class="svg-node-meta">Cache &amp; mode manuel</text>
-                </g>
-
-                <!-- Node 3 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="extract"
-                >
-                  <rect x="456" y="25" width="198" height="120" rx="12" class="svg-node-box" />
-                  <text x="472" y="52" class="svg-node-step">03 · PARSING</text>
-                  <text x="472" y="78" class="svg-node-title">Extraction &amp; OCR</text>
-                  <text x="472" y="100" class="svg-node-sub">pdfplumber + Tesseract</text>
-                  <text x="472" y="124" class="svg-node-meta">1 304 pages analysées</text>
-                </g>
-
-                <!-- Node 4 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="qualite"
-                >
-                  <rect x="677" y="25" width="205" height="120" rx="12" class="svg-node-box" />
-                  <text x="693" y="52" class="svg-node-step">04 · QUALITÉ</text>
-                  <text x="693" y="78" class="svg-node-title">BAN &amp; 75 Tests</text>
-                  <text x="693" y="100" class="svg-node-sub">Dédup · RGPD · Kappa</text>
-                  <text x="693" y="124" class="svg-node-meta">75/75 tests · 25/25 QC</text>
-                </g>
-
-                <!-- Node 5 -->
-                <g
-                  class="svg-node"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                  data-diagram="sae301"
-                  data-node-id="outputs"
-                >
-                  <rect x="905" y="25" width="195" height="120" rx="12" class="svg-node-box" />
-                  <text x="921" y="52" class="svg-node-step">05 · LIVRABLES</text>
-                  <text x="921" y="78" class="svg-node-title">CSV &amp; JSONL</text>
-                  <text x="921" y="100" class="svg-node-sub">Corpus structuré</text>
-                  <text x="921" y="124" class="svg-node-meta">551 déc. · 2 638 mont.</text>
-                </g>
-              </svg>
+            <div class="project-kpi">
+              <span class="project-kpi-val mono">75/75 tests</span>
+              <span class="project-kpi-lbl">Tests unitaires &amp; non-régression</span>
             </div>
-
-            <div class="inspector-panel" id="inspector-sae301" aria-live="polite">
-              <span class="inspector-badge mono" id="inspector-sae301-badge">01 · Sites Mairies (HTML / PDF / Scans)</span>
-              <p class="inspector-text" id="inspector-sae301-text">
-                Collecte couvrant 5 communes du Grand Est sur l'année 2025 : Vandœuvre-lès-Nancy (159 décisions), Sarreguemines (138), Bischheim (112), Reims (100) et Haguenau (42), réparties sur 57 documents officiels.
-              </p>
+            <div class="project-kpi">
+              <span class="project-kpi-val mono accent-emerald">3,6 % d'indéterminés</span>
+              <span class="project-kpi-lbl">25/25 contrôles qualité validés</span>
             </div>
           </div>
 
-          <!-- SAÉ 3.01 Charts Grid -->
-          <div class="project-analytics-grid two-charts">
+          <div class="project-visual-single">
             <div class="chart-card">
               <div class="chart-header">
                 <div>
@@ -615,89 +377,27 @@
                 <canvas id="chart-sae301-communes" aria-label="Graphique en barres empilées des décisions par commune et statut"></canvas>
               </div>
             </div>
-
-            <div class="chart-card">
-              <div class="chart-header">
-                <div>
-                  <h4 class="chart-title">Répartition par thème principal</h4>
-                  <p class="chart-sub">Top thèmes + taux résiduel <code class="inline-code">INDETERMINE</code> maîtrisé à <strong>3,6 %</strong> (20/551)</p>
-                </div>
-                <span class="mono chart-pill">17 thèmes</span>
-              </div>
-              <div class="chart-canvas-wrap">
-                <canvas id="chart-sae301-themes" aria-label="Graphique des thèmes principaux des décisions municipales"></canvas>
-              </div>
-            </div>
           </div>
         </article>
 
         <!-- Secondary Project: R Time Series (En cours) -->
-        <article class="project-card secondary-project" id="projet-r" aria-labelledby="r-title">
-          <div class="project-header">
-            <div class="project-title-group">
+        <article class="project-card secondary-project compact-project" id="projet-r" aria-labelledby="r-title">
+          <div class="compact-project-row">
+            <div class="compact-project-main">
               <div class="project-badges">
                 <span class="badge badge-amber mono">EN COURS · PROJET SECONDAIRE</span>
                 <span class="badge badge-neutral mono">Statistique &amp; Prévision</span>
               </div>
               <h3 id="r-title" class="project-title">Prévision de séries temporelles sous R</h3>
               <p class="project-desc">
-                Projet académique en cours de développement portant sur l'analyse exploratoire, la décomposition structurelle et la prévision à court terme de séries chronologiques sous R, sans résultats chiffrés anticipés avant finalisation des jeux de validation.
+                Analyse exploratoire, décomposition structurelle (brute, CVS, tendance, résidus) et comparaison de méthodes de lissage exponentiel (Holt-Winters).
               </p>
             </div>
-          </div>
-
-          <div class="tech-tags" aria-label="Technologies utilisées pour le projet R">
-            <span class="tag mono">R</span>
-            <span class="tag mono">Séries temporelles</span>
-            <span class="tag mono">Décomposition (CVS)</span>
-            <span class="tag mono">Lissage exponentiel</span>
-            <span class="tag mono">Holt-Winters</span>
-          </div>
-
-          <div class="r-methodology-grid">
-            <div class="r-diagram-wrap">
-              <svg
-                class="r-svg"
-                viewBox="0 0 700 185"
-                role="img"
-                aria-label="Schéma méthodologique de décomposition et prévision de séries temporelles : Série brute égale Tendance plus Saisonnalité plus Résidus, menant au CVS et au lissage exponentiel Holt-Winters"
-              >
-                <rect x="10" y="20" width="165" height="72" rx="10" class="r-box" />
-                <text x="26" y="47" class="svg-node-step">ENTRÉE</text>
-                <text x="26" y="70" class="svg-node-title">Série brute Yₜ</text>
-
-                <text x="190" y="62" class="r-op">=</text>
-
-                <rect x="215" y="15" width="140" height="50" rx="10" class="r-box-accent" />
-                <text x="230" y="45" class="svg-node-sub">Tendance (Tₜ)</text>
-
-                <text x="364" y="46" class="r-op">+</text>
-
-                <rect x="385" y="15" width="155" height="50" rx="10" class="r-box-accent" />
-                <text x="400" y="45" class="svg-node-sub">Saisonnalité (Sₜ)</text>
-
-                <text x="548" y="46" class="r-op">+</text>
-
-                <rect x="568" y="15" width="122" height="50" rx="10" class="r-box-accent" />
-                <text x="582" y="45" class="svg-node-sub">Résidus (εₜ)</text>
-
-                <rect x="10" y="115" width="325" height="56" rx="10" class="r-box" />
-                <text x="26" y="139" class="svg-node-step">MODÉLISATION</text>
-                <text x="26" y="160" class="svg-node-sub">Modèles additif / multiplicatif &amp; CVS</text>
-
-                <rect x="355" y="115" width="335" height="56" rx="10" class="r-box" />
-                <text x="371" y="139" class="svg-node-step">PRÉVISION</text>
-                <text x="371" y="160" class="svg-node-sub">Lissage simple · Holt · Holt-Winters</text>
-              </svg>
-            </div>
-
-            <div class="r-notes">
-              <h4 class="chart-title">Objectifs méthodologiques</h4>
-              <ul class="clean-list">
-                <li><strong>Décomposition :</strong> séparation <code class="inline-code">Yₜ = Tₜ + Sₜ + εₜ</code> (ou modèle multiplicatif), extraction de la tendance par moyennes mobiles et calcul de la série <strong>CVS</strong> (Correction des Variations Saisonnières).</li>
-                <li><strong>Lissage exponentiel :</strong> comparaison du lissage simple, double (tendance de Holt) et saisonnier (Holt-Winters) via validation hors-échantillon.</li>
-                <li><strong>État :</strong> expérimentation et rédaction du script R en cours.</li>
-              </ul>
+            <div class="tech-tags compact-tags" aria-label="Technologies utilisées pour le projet R">
+              <span class="tag mono">R</span>
+              <span class="tag mono">Séries temporelles</span>
+              <span class="tag mono">Décomposition CVS</span>
+              <span class="tag mono">Holt-Winters</span>
             </div>
           </div>
         </article>
@@ -943,10 +643,10 @@
           <a
             class="contact-card contact-card-link"
             id="github-contact-card"
-            href="https://github.com"
+            href="https://github.com/safi-habibi"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Profil GitHub (à lier avant publication)"
+            aria-label="Profil GitHub @safi-habibi"
           >
             <div class="contact-card-top">
               <span class="contact-icon" aria-hidden="true">
@@ -957,7 +657,7 @@
               <span class="contact-arrow mono" aria-hidden="true">↗</span>
             </div>
             <h3 class="contact-label">GitHub</h3>
-            <span class="contact-value mono" id="github-contact-label">GitHub — à lier avant publication</span>
+            <span class="contact-value mono" id="github-contact-label">@safi-habibi</span>
           </a>
         </div>
 
@@ -982,7 +682,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="footer-year">2026</span> Safi HABIBI — Thionville, France (Permis B).</p>
-      <p class="mono footer-meta">Site statique sans traceur · Données sourcées depuis <code class="inline-code">projects-metrics.json</code></p>
+      <p class="mono footer-meta">Site statique sans traceur · HTML5 / CSS3 / JS</p>
     </div>
   </footer>
 
@@ -1011,7 +711,7 @@
 
       <div class="modal-tabs" role="tablist" aria-label="Sections techniques SAÉ 3.02">
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="sae302-tab-schema" data-tab="schema">
-          Schéma &amp; Volumétrie
+          Architecture &amp; Schéma
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="sae302-tab-sql" data-tab="sql">
           Extraits SQL réels
@@ -1025,8 +725,139 @@
       </div>
 
       <div class="modal-body">
-        <!-- Tab 1: Schema & Volumetry -->
+        <!-- Tab 1: Architecture, OLAP & Star Schema -->
         <section class="tab-panel is-active" id="sae302-tab-schema" role="tabpanel">
+          <!-- Interactive SVG Architecture Diagram (SAÉ 3.02) -->
+          <div class="architecture-block modal-arch-block">
+            <div class="block-bar">
+              <h4 class="block-title">Architecture ETL &amp; Décisionnelle (cliquez sur une étape)</h4>
+              <span class="block-hint mono">Interactif · Clavier &amp; Souris</span>
+            </div>
+
+            <div class="diagram-scroll">
+              <svg
+                class="arch-svg"
+                viewBox="0 0 960 170"
+                role="group"
+                aria-label="Diagramme d'architecture SAÉ 3.02 : XML Open Data vers Apache Hop, MariaDB et Requêtes OLAP"
+              >
+                <defs>
+                  <marker id="arrow-sae302" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head" />
+                  </marker>
+                </defs>
+
+                <!-- Connectors -->
+                <line x1="227" y1="85" x2="255" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
+                <line x1="475" y1="85" x2="503" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
+                <line x1="728" y1="85" x2="756" y2="85" class="svg-connector" marker-end="url(#arrow-sae302)" />
+
+                <!-- Node 1 -->
+                <g
+                  class="svg-node is-active"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="true"
+                  data-diagram="sae302"
+                  data-node-id="xml"
+                >
+                  <rect x="12" y="25" width="215" height="120" rx="12" class="svg-node-box" />
+                  <text x="28" y="54" class="svg-node-step">01 · SOURCE</text>
+                  <text x="28" y="80" class="svg-node-title">XML Open Data</text>
+                  <text x="28" y="102" class="svg-node-sub">(2024–2025)</text>
+                  <text x="28" y="126" class="svg-node-meta">~9 M bruts · 6 carburants</text>
+                </g>
+
+                <!-- Node 2 -->
+                <g
+                  class="svg-node"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-diagram="sae302"
+                  data-node-id="hop"
+                >
+                  <rect x="255" y="25" width="220" height="120" rx="12" class="svg-node-box" />
+                  <text x="271" y="54" class="svg-node-step">02 · ETL</text>
+                  <text x="271" y="80" class="svg-node-title">Apache Hop</text>
+                  <text x="271" y="102" class="svg-node-sub">Pipelines .hpl &amp; .hwf</text>
+                  <text x="271" y="126" class="svg-node-meta">Lots 5 000 · SCD Type 1</text>
+                </g>
+
+                <!-- Node 3 -->
+                <g
+                  class="svg-node"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-diagram="sae302"
+                  data-node-id="mariadb"
+                >
+                  <rect x="503" y="25" width="225" height="120" rx="12" class="svg-node-box" />
+                  <text x="519" y="54" class="svg-node-step">03 · WAREHOUSE</text>
+                  <text x="519" y="80" class="svg-node-title">MariaDB</text>
+                  <text x="519" y="102" class="svg-node-sub">Schéma en étoile (v1)</text>
+                  <text x="519" y="126" class="svg-node-meta">2 662 330 faits · 157,2 MiB</text>
+                </g>
+
+                <!-- Node 4 -->
+                <g
+                  class="svg-node"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-diagram="sae302"
+                  data-node-id="olap"
+                >
+                  <rect x="756" y="25" width="192" height="120" rx="12" class="svg-node-box" />
+                  <text x="772" y="54" class="svg-node-step">04 · ANALYSE</text>
+                  <text x="772" y="80" class="svg-node-title">Requêtes OLAP</text>
+                  <text x="772" y="102" class="svg-node-sub">HeidiSQL &amp; SQL</text>
+                  <text x="772" y="126" class="svg-node-meta">Régions · Autoroute</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="inspector-panel" id="inspector-sae302" aria-live="polite">
+              <span class="inspector-badge mono" id="inspector-sae302-badge">01 · XML Open Data (2024–2025)</span>
+              <p class="inspector-text" id="inspector-sae302-text">
+                Flux gouvernementaux annuels et journaliers (prix-carburants.gouv.fr) totalisant environ 9 millions d'enregistrements XML bruts sur 2024–2025, couvrant jusqu'à 9 726 stations actives/an et 6 carburants (Gazole, SP95, SP98, E10, E85, GPLc).
+              </p>
+            </div>
+          </div>
+
+          <div class="olap-grid-3" aria-label="Résultats OLAP détaillés">
+            <div class="stat-compare-item">
+              <div class="stat-compare-head">
+                <span>Surcoût autoroute — Gazole</span>
+                <strong class="mono accent-amber">+16,5 cts/L</strong>
+              </div>
+              <p class="stat-compare-detail mono">
+                Sur autoroute : 1,835 €/L · Hors autoroute : 1,670 €/L
+              </p>
+            </div>
+
+            <div class="stat-compare-item">
+              <div class="stat-compare-head">
+                <span>Surcoût autoroute — SP98</span>
+                <strong class="mono accent-amber">+17,5 cts/L</strong>
+              </div>
+              <p class="stat-compare-detail mono">
+                Sur autoroute : 2,015 €/L · Hors autoroute : 1,840 €/L
+              </p>
+            </div>
+
+            <div class="stat-compare-item">
+              <div class="stat-compare-head">
+                <span>Extrêmes régionaux (Gazole)</span>
+                <strong class="mono accent-cyan">1,780 vs 1,644 €/L</strong>
+              </div>
+              <p class="stat-compare-detail mono">
+                Corse (1,780) · IDF (1,733) · Grand Est (1,680) · Bretagne (1,644)
+              </p>
+            </div>
+          </div>
+
           <div class="modal-callout">
             <strong>Cube v1 (<code class="inline-code">init_schema_cube_v1.sql</code>) vs Cube v2 :</strong>
             Dans l'implémentation Cube v1 déployée en base, les 6 carburants sont pivotés en colonnes dans la table de faits <code class="inline-code">f_prixCarburant</code> (<code class="inline-code">SP95, SP98, GPLc, E10, E85, gazole</code>) avec la table auxiliaire de référence <code class="inline-code">d_carburant</code> (6 lignes, sans clé étrangère). La dimension <code class="inline-code">d_services</code> appartient au cahier des charges <strong>Cube v2</strong> (non implémentée dans <code class="inline-code">init_schema_cube_v1.sql</code>).
@@ -1194,10 +1025,10 @@
 
       <div class="modal-tabs" role="tablist" aria-label="Sections techniques SAÉ 3.01">
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="sae301-tab-challenges" data-tab="challenges">
-          Défis &amp; Éthique
+          Pipeline &amp; Défis
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="sae301-tab-quality" data-tab="quality">
-          Qualité, BAN &amp; 75 Tests
+          Qualité, BAN &amp; Thèmes
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="sae301-tab-human" data-tab="human">
           Audit Humain &amp; Kappa
@@ -1208,8 +1039,124 @@
       </div>
 
       <div class="modal-body">
-        <!-- Tab 1: Challenges -->
+        <!-- Tab 1: Pipeline & Challenges -->
         <section class="tab-panel is-active" id="sae301-tab-challenges" role="tabpanel">
+          <!-- Interactive SVG Pipeline Diagram (SAÉ 3.01) -->
+          <div class="architecture-block modal-arch-block">
+            <div class="block-bar">
+              <h4 class="block-title">Pipeline de Collecte &amp; Qualification (cliquez sur une étape)</h4>
+              <span class="block-hint mono">Interactif · Clavier &amp; Souris</span>
+            </div>
+
+            <div class="diagram-scroll">
+              <svg
+                class="arch-svg"
+                viewBox="0 0 1110 170"
+                role="group"
+                aria-label="Diagramme du pipeline SAÉ 3.01 : Sites Mairies vers PoliteSession, Extraction OCR, Déduplication BAN et 75 Tests, puis CSV et Corpus JSONL"
+              >
+                <defs>
+                  <marker id="arrow-sae301" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head" />
+                  </marker>
+                </defs>
+
+                <!-- Connectors -->
+                <line x1="205" y1="85" x2="228" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
+                <line x1="433" y1="85" x2="456" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
+                <line x1="654" y1="85" x2="677" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
+                <line x1="882" y1="85" x2="905" y2="85" class="svg-connector" marker-end="url(#arrow-sae301)" />
+
+                <!-- Node 1 -->
+                <g
+                  class="svg-node is-active"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="true"
+                  data-diagram="sae301"
+                  data-node-id="sources"
+                >
+                  <rect x="10" y="25" width="195" height="120" rx="12" class="svg-node-box" />
+                  <text x="26" y="52" class="svg-node-step">01 · SOURCES</text>
+                  <text x="26" y="78" class="svg-node-title">Sites Mairies</text>
+                  <text x="26" y="100" class="svg-node-sub">HTML / PDF / Scans</text>
+                  <text x="26" y="124" class="svg-node-meta">5 communes · 57 docs</text>
+                </g>
+
+                <!-- Node 2 -->
+                <g
+                  class="svg-node"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-diagram="sae301"
+                  data-node-id="polite"
+                >
+                  <rect x="228" y="25" width="205" height="120" rx="12" class="svg-node-box" />
+                  <text x="244" y="52" class="svg-node-step">02 · ÉTHIQUE</text>
+                  <text x="244" y="78" class="svg-node-title">PoliteSession</text>
+                  <text x="244" y="100" class="svg-node-sub">robots.txt + SHA-256</text>
+                  <text x="244" y="124" class="svg-node-meta">Cache &amp; mode manuel</text>
+                </g>
+
+                <!-- Node 3 -->
+                <g
+                  class="svg-node"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-diagram="sae301"
+                  data-node-id="extract"
+                >
+                  <rect x="456" y="25" width="198" height="120" rx="12" class="svg-node-box" />
+                  <text x="472" y="52" class="svg-node-step">03 · PARSING</text>
+                  <text x="472" y="78" class="svg-node-title">Extraction &amp; OCR</text>
+                  <text x="472" y="100" class="svg-node-sub">pdfplumber + Tesseract</text>
+                  <text x="472" y="124" class="svg-node-meta">1 304 pages analysées</text>
+                </g>
+
+                <!-- Node 4 -->
+                <g
+                  class="svg-node"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-diagram="sae301"
+                  data-node-id="qualite"
+                >
+                  <rect x="677" y="25" width="205" height="120" rx="12" class="svg-node-box" />
+                  <text x="693" y="52" class="svg-node-step">04 · QUALITÉ</text>
+                  <text x="693" y="78" class="svg-node-title">BAN &amp; 75 Tests</text>
+                  <text x="693" y="100" class="svg-node-sub">Dédup · RGPD · Kappa</text>
+                  <text x="693" y="124" class="svg-node-meta">75/75 tests · 25/25 QC</text>
+                </g>
+
+                <!-- Node 5 -->
+                <g
+                  class="svg-node"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-diagram="sae301"
+                  data-node-id="outputs"
+                >
+                  <rect x="905" y="25" width="195" height="120" rx="12" class="svg-node-box" />
+                  <text x="921" y="52" class="svg-node-step">05 · LIVRABLES</text>
+                  <text x="921" y="78" class="svg-node-title">CSV &amp; JSONL</text>
+                  <text x="921" y="100" class="svg-node-sub">Corpus structuré</text>
+                  <text x="921" y="124" class="svg-node-meta">551 déc. · 2 638 mont.</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="inspector-panel" id="inspector-sae301" aria-live="polite">
+              <span class="inspector-badge mono" id="inspector-sae301-badge">01 · Sites Mairies (HTML / PDF / Scans)</span>
+              <p class="inspector-text" id="inspector-sae301-text">
+                Collecte couvrant 5 communes du Grand Est sur l'année 2025 : Vandœuvre-lès-Nancy (159 décisions), Sarreguemines (138), Bischheim (112), Reims (100) et Haguenau (42), réparties sur 57 documents officiels.
+              </p>
+            </div>
+          </div>
+
           <div class="modal-two-col">
             <div class="info-card">
               <h4>Gestion éthique anti-bot (Reims)</h4>
@@ -1232,7 +1179,7 @@
           </div>
         </section>
 
-        <!-- Tab 2: Quality, BAN & 75/75 Tests -->
+        <!-- Tab 2: Quality, BAN, 75/75 Tests & Themes Chart -->
         <section class="tab-panel" id="sae301-tab-quality" role="tabpanel" hidden>
           <div class="kpi-mini-grid">
             <div class="kpi-mini">
@@ -1253,10 +1200,23 @@
             </div>
           </div>
 
+          <div class="chart-card modal-chart-card">
+            <div class="chart-header">
+              <div>
+                <h4 class="chart-title">Répartition par thème principal</h4>
+                <p class="chart-sub">Top thèmes + taux résiduel <code class="inline-code">INDETERMINE</code> maîtrisé à <strong>3,6 %</strong> (20/551)</p>
+              </div>
+              <span class="mono chart-pill">17 thèmes</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-sae301-themes" aria-label="Graphique des thèmes principaux des décisions municipales"></canvas>
+            </div>
+          </div>
+
           <div class="info-card">
             <h4>Précision sur la suite de tests &amp; le géocodage BAN</h4>
             <ul class="clean-list">
-              <li><strong>75/75 tests réussis :</strong> exécution complète en cellule 78 du notebook final (<code class="inline-code">SAE301_binome02_decisions_municipales.ipynb</code>), incluant les tests de base et les tests de non-régression M1 (actualisant le jalon initial de 72 tests).</li>
+              <li><strong>75/75 tests réussis :</strong> exécution complète du notebook final (<code class="inline-code">SAE301_binome02_decisions_municipales.ipynb</code>), incluant les tests de base et les tests de non-régression M1 (actualisant le jalon initial de 72 tests).</li>
               <li><strong>Géocodage API BAN :</strong> <code class="inline-code">834</code> lignes géographiques au total (<code class="inline-code">551</code> au niveau commune + <code class="inline-code">283</code> lieux cités, dont <code class="inline-code">95</code> géocodés avec score ≥ 0,6).</li>
               <li><strong>Montants financiers :</strong> somme cumulée brute de <code class="inline-code">2 402 525 307,76 €</code> sur <code class="inline-code">2 638</code> occurrences extraites (incluant budgets globaux municipaux).</li>
             </ul>
@@ -1267,8 +1227,12 @@
         <section class="tab-panel" id="sae301-tab-human" role="tabpanel" hidden>
           <div class="modal-callout">
             <strong>Protocole d'évaluation croisée :</strong>
-            Échantillon tiré de <strong>50 décisions</strong> dont <strong>46</strong> exploitables et annotées manuellement (Safi &amp; Naïm, relecture croisée Kenny &amp; Loïk), permettant de corriger <strong>77 erreurs</strong> d'extraction et de mesurer un <strong>Kappa de Cohen de 0,586</strong> sur le thème (F1-macro <code class="inline-code">0,547</code>, F1-pondéré <code class="inline-code">0,643</code>).
+            Échantillon tiré de <strong>50 décisions</strong> dont <strong>46</strong> exploitables et annotées manuellement (Safi &amp; Naïm, relecture croisée Kenny &amp; Loïk), mesurant un <strong>Kappa de Cohen de 0,586</strong> sur le thème (F1-macro <code class="inline-code">0,547</code>, F1-pondéré <code class="inline-code">0,643</code>).
           </div>
+
+          <p class="table-note">
+            <strong>Note d'audit :</strong> les résultats ci-dessous proviennent de l'audit du <strong>premier passage</strong> d'extraction, qui a permis d'identifier et de corriger <strong>77 erreurs de segmentation</strong> (notamment sur la détection du <code class="inline-code">statut</code>) dans le pipeline final.
+          </p>
 
           <div class="table-scroll">
             <table class="data-table">

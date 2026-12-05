@@ -7,6 +7,7 @@
   'use strict';
 
   var chartInstances = [];
+  var cachedMetrics = null;
 
   function getMetricsPromise() {
     if (!window.__PORTFOLIO_METRICS_PROMISE__) {
@@ -351,6 +352,29 @@
     });
   }
 
+  function isCanvasVisible(canvas) {
+    if (!canvas) return false;
+    if (canvas.closest('[hidden]')) return false;
+    return canvas.offsetParent !== null;
+  }
+
+  function ensureThemesChart(metrics) {
+    var existing = chartInstances.some(function (entry) { return entry.kind === 'themes'; });
+    if (existing) {
+      chartInstances.forEach(function (entry) {
+        if (entry.kind === 'themes' && entry.chart) {
+          entry.chart.resize();
+        }
+      });
+      return;
+    }
+    var canvas = document.getElementById('chart-sae301-themes');
+    if (!isCanvasVisible(canvas) || typeof window.Chart === 'undefined') return;
+    var palette = getThemeColors();
+    var themes = buildSae301ThemesChart(metrics, palette);
+    if (themes) chartInstances.push({ kind: 'themes', chart: themes });
+  }
+
   function initCharts() {
     var canvasIds = ['chart-sae302-trend', 'chart-sae301-communes', 'chart-sae301-themes'];
 
@@ -363,14 +387,14 @@
 
     getMetricsPromise()
       .then(function (metrics) {
+        cachedMetrics = metrics;
         var palette = getThemeColors();
         var trend = buildSae302TrendChart(metrics, palette);
         var communes = buildSae301CommunesChart(metrics, palette);
-        var themes = buildSae301ThemesChart(metrics, palette);
 
         if (trend) chartInstances.push({ kind: 'trend', chart: trend });
         if (communes) chartInstances.push({ kind: 'communes', chart: communes });
-        if (themes) chartInstances.push({ kind: 'themes', chart: themes });
+        ensureThemesChart(metrics);
       })
       .catch(function () {
         canvasIds.forEach(function (id) {
@@ -379,6 +403,20 @@
       });
   }
 
+  function handleModalShown() {
+    if (cachedMetrics) {
+      ensureThemesChart(cachedMetrics);
+      return;
+    }
+    getMetricsPromise()
+      .then(function (metrics) {
+        cachedMetrics = metrics;
+        ensureThemesChart(metrics);
+      })
+      .catch(function () {});
+  }
+
   document.addEventListener('DOMContentLoaded', initCharts);
   window.addEventListener('portfolio:themechange', applyThemeToCharts);
+  window.addEventListener('portfolio:modalshown', handleModalShown);
 })();

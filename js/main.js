@@ -290,6 +290,10 @@
       panel.classList.toggle('is-active', show);
       panel.hidden = !show;
     });
+
+    window.dispatchEvent(new CustomEvent('portfolio:modalshown', {
+      detail: { modalId: modal.id, tab: tabName }
+    }));
   }
 
   function openModal(modalId, initialTab) {
@@ -433,22 +437,16 @@
       kpiQuality.textContent = data.sae301.meta.quality_checks_passed + '/' + data.sae301.meta.quality_checks_total;
     }
 
-    // 2. GitHub Contact Card (never fabricate a broken username)
+    // 2. GitHub Contact Card
     var ghCard = document.getElementById('github-contact-card');
     var ghLabel = document.getElementById('github-contact-label');
     if (ghCard && ghLabel && data.profile) {
-      var username = data.profile.github_username ? String(data.profile.github_username).trim() : '';
-      var ghUrl = data.profile.github_url ? String(data.profile.github_url).trim() : 'https://github.com';
+      var username = data.profile.github_username ? String(data.profile.github_username).trim() : 'safi-habibi';
+      var ghUrl = data.profile.github_url ? String(data.profile.github_url).trim() : 'https://github.com/safi-habibi';
 
-      if (username) {
-        ghCard.setAttribute('href', ghUrl.indexOf('http') === 0 ? ghUrl : 'https://github.com/' + username);
-        ghLabel.textContent = '@' + username;
-        ghCard.setAttribute('aria-label', 'Profil GitHub @' + username);
-      } else {
-        ghCard.setAttribute('href', ghUrl || 'https://github.com');
-        ghLabel.textContent = 'GitHub — à lier avant publication';
-        ghCard.setAttribute('aria-label', 'Profil GitHub (à lier avant publication)');
-      }
+      ghCard.setAttribute('href', ghUrl.indexOf('http') === 0 ? ghUrl : 'https://github.com/' + username);
+      ghLabel.textContent = '@' + username;
+      ghCard.setAttribute('aria-label', 'Profil GitHub @' + username);
     }
 
     // 3. SAÉ 3.02 Real SQL & Hop CLI Snippets

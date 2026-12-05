@@ -164,11 +164,11 @@ button {
 }
 
 .section {
-  padding-block: 4.25rem;
+  padding-block: 5.5rem;
 }
 
 .section-header {
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.75rem;
   max-width: 760px;
 }
 
@@ -617,9 +617,9 @@ html[data-theme="light"] .icon-sun {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
-  padding: 1.85rem;
+  padding: 2rem;
   box-shadow: var(--shadow-card);
-  margin-bottom: 2rem;
+  margin-bottom: 2.75rem;
   min-width: 0;
 }
 
@@ -708,6 +708,104 @@ html[data-theme="light"] .icon-sun {
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.78rem;
+}
+
+/* Compact Key Metrics & Single Visual inside SAÉ Cards */
+.project-kpis-row {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.project-kpi {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.project-kpi-val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  line-height: 1.25;
+}
+
+.project-kpi-val.accent-amber {
+  color: var(--accent-amber);
+}
+
+.project-kpi-val.accent-emerald {
+  color: var(--accent-emerald);
+}
+
+.project-kpi-lbl {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.project-visual-single {
+  margin-top: 1.35rem;
+}
+
+/* Compact Secondary Project Card (R) */
+.compact-project {
+  padding: 1.45rem 2rem;
+}
+
+.compact-project-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.compact-project-main {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.compact-project-main .project-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.compact-tags {
+  margin-top: 0;
+  flex: 0 1 auto;
+}
+
+/* Modal Architecture, OLAP 3-column & Table Note */
+.modal-arch-block {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.modal-chart-card {
+  margin-bottom: 1rem;
+}
+
+.olap-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.table-note {
+  margin: 0 0 0.85rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent-amber);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
 }
 
 /* Interactive SVG Architecture Diagrams */
@@ -926,6 +1024,11 @@ html[data-theme="light"] .icon-sun {
   gap: 0.5rem;
   font-size: 0.86rem;
   font-weight: 600;
+}
+
+.stat-compare-head strong {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .stat-compare-detail {
@@ -1375,6 +1478,7 @@ html[data-theme="light"] .icon-sun {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
 .modal-eyebrow {
@@ -1399,6 +1503,7 @@ html[data-theme="light"] .icon-sun {
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   overflow-x: auto;
+  flex-shrink: 0;
 }
 
 .tab-btn {
@@ -1618,7 +1723,8 @@ html[data-theme="light"] .icon-sun {
   .project-analytics-grid,
   .project-analytics-grid.two-charts,
   .parcours-layout,
-  .r-methodology-grid {
+  .r-methodology-grid,
+  .olap-grid-3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1656,16 +1762,19 @@ html[data-theme="light"] .icon-sun {
 
 @media (max-width: 540px) {
   .section {
-    padding-block: 3rem;
+    padding-block: 3.75rem;
   }
 
-  .project-card {
-    padding: 1.2rem;
+  .project-card,
+  .compact-project {
+    padding: 1.3rem;
+    margin-bottom: 2rem;
   }
 
   .kpi-strip,
   .skills-grid,
-  .contact-grid {
+  .contact-grid,
+  .project-kpis-row {
     grid-template-columns: minmax(0, 1fr);
   }
 

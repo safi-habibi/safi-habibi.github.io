@@ -1,0 +1,28 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dependencies & Caches
+node_modules/
+__pycache__/
+*.pyc
+cache_ocr/
+
+# Secrets & Environment Configs (R2 Security)
+.env
+.env*
+variables.json
+MariaDB_carburant.json
+hop-config.json
+
+# Heavy / Raw Deliverables (Never commit to GitHub Pages)
+*.zip
+*.xml
+*.docx
+*.ipynb
+*.jsonl
+depot_manuel/
+*.log

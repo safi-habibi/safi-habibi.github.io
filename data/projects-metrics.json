@@ -1,0 +1,512 @@
+{
+  "generated_at": "2026-12-05T20:03:06+00:00",
+  "profile": {
+    "full_name": "Safi HABIBI",
+    "title": "Data Analyst / Data Engineer Junior",
+    "subtitle": "Étudiant en BUT 2 Science des Données (parcours VCOD, IUT de Metz) + Licence 2 Mathématiques (Besançon)",
+    "location": "Thionville, France (Permis B)",
+    "availability": "Stage académique de 8 à 12 semaines à partir du 19 avril 2027",
+    "email": "safi.habibi9@etu.univ-lorraine.fr",
+    "phone": "+33 7 69 63 58 48",
+    "phone_href": "tel:+33769635848",
+    "linkedin_url": "https://linkedin.com/in/safi-habibi",
+    "github_username": "safihab275-coder",
+    "github_url": "https://github.com/safihab275-coder",
+    "cv_path": "./assets/CV_Safi_HABIBI.pdf",
+    "photo_path": "./assets/profile.jpg"
+  },
+  "sae301": {
+    "meta": {
+      "title": "Observatoire des Décisions Municipales du Grand Est",
+      "period": "2025-01-01 → 2025-12-31",
+      "year": 2026,
+      "binome": "Safi & Naïm (relecture croisée : Kenny & Loïk)",
+      "total_decisions": 551,
+      "total_documents": 57,
+      "total_pages_analyzed": 1304,
+      "total_amounts_extracted": 2638,
+      "amounts_min_eur": 0.01,
+      "amounts_max_eur": 53566329.0,
+      "amounts_sum_eur": 2402525307.76,
+      "places_rows_total": 834,
+      "places_commune_level": 551,
+      "places_cited_total": 283,
+      "places_ban_geocoded": 95,
+      "ban_coverage_pct": 33.6,
+      "indetermine_count": 20,
+      "indetermine_pct": 3.6,
+      "quality_checks_passed": 25,
+      "quality_checks_total": 25,
+      "unit_tests_passed": 75,
+      "unit_tests_total": 75,
+      "unit_tests_note": "75/75 tests unitaires et de non-régression réussis (cellule 78 du notebook final, incluant tests de base et tests de non-régression M1, actualisant le jalon initial de 72 tests)",
+      "human_sample_total": 50,
+      "human_sample_complete": 46,
+      "human_errors_corrected": 77,
+      "f1_macro": 0.547,
+      "f1_weighted": 0.643,
+      "cohen_kappa_theme": 0.586
+    },
+    "by_municipality": [
+      {
+        "insee_code": "54547",
+        "name": "Vandœuvre-lès-Nancy",
+        "access_status": "ok",
+        "sessions_2025": 6,
+        "documents": 10,
+        "decisions": 159,
+        "statuses": {
+          "adoptee": 146,
+          "annoncee_seulement": 1,
+          "inconnu": 12,
+          "retiree": 0,
+          "rejetee": 0
+        }
+      },
+      {
+        "insee_code": "57631",
+        "name": "Sarreguemines",
+        "access_status": "ok",
+        "sessions_2025": 7,
+        "documents": 28,
+        "decisions": 138,
+        "statuses": {
+          "adoptee": 111,
+          "annoncee_seulement": 1,
+          "inconnu": 23,
+          "retiree": 3,
+          "rejetee": 0
+        }
+      },
+      {
+        "insee_code": "67043",
+        "name": "Bischheim",
+        "access_status": "ok",
+        "sessions_2025": 6,
+        "documents": 10,
+        "decisions": 112,
+        "statuses": {
+          "adoptee": 105,
+          "annoncee_seulement": 1,
+          "inconnu": 5,
+          "retiree": 0,
+          "rejetee": 1
+        }
+      },
+      {
+        "insee_code": "51454",
+        "name": "Reims",
+        "access_status": "bloque_robot_collecte_manuelle",
+        "sessions_2025": 2,
+        "documents": 2,
+        "decisions": 100,
+        "statuses": {
+          "adoptee": 0,
+          "annoncee_seulement": 100,
+          "inconnu": 0,
+          "retiree": 0,
+          "rejetee": 0
+        }
+      },
+      {
+        "insee_code": "67180",
+        "name": "Haguenau",
+        "access_status": "ok",
+        "sessions_2025": 7,
+        "documents": 7,
+        "decisions": 42,
+        "statuses": {
+          "adoptee": 17,
+          "annoncee_seulement": 1,
+          "inconnu": 24,
+          "retiree": 0,
+          "rejetee": 0
+        }
+      }
+    ],
+    "by_status": {
+      "adoptee": 379,
+      "annoncee_seulement": 104,
+      "inconnu": 64,
+      "retiree": 3,
+      "rejetee": 1
+    },
+    "by_theme": [
+      {
+        "theme": "ADMINISTRATION",
+        "count": 98
+      },
+      {
+        "theme": "URBANISME",
+        "count": 96
+      },
+      {
+        "theme": "FINANCES",
+        "count": 71
+      },
+      {
+        "theme": "EDUCATION",
+        "count": 54
+      },
+      {
+        "theme": "CULTURE",
+        "count": 41
+      },
+      {
+        "theme": "SOLIDARITES",
+        "count": 41
+      },
+      {
+        "theme": "SPORTS",
+        "count": 29
+      },
+      {
+        "theme": "MOBILITES",
+        "count": 21
+      },
+      {
+        "theme": "INDETERMINE",
+        "count": 20
+      },
+      {
+        "theme": "ENVIRONNEMENT",
+        "count": 17
+      },
+      {
+        "theme": "ECONOMIE",
+        "count": 14
+      },
+      {
+        "theme": "LOGEMENT",
+        "count": 13
+      },
+      {
+        "theme": "EAU_DECHETS",
+        "count": 12
+      },
+      {
+        "theme": "SECURITE",
+        "count": 12
+      },
+      {
+        "theme": "ENERGIE",
+        "count": 7
+      },
+      {
+        "theme": "DEMOCRATIE",
+        "count": 4
+      },
+      {
+        "theme": "AUTRE",
+        "count": 1
+      }
+    ],
+    "by_extraction_method": {
+      "extraction_texte_pdf": 372,
+      "ocr": 137,
+      "html": 42
+    },
+    "field_accuracy_human_eval": [
+      {
+        "field": "date",
+        "n": 46,
+        "correct": 46,
+        "accuracy_pct": 100.0
+      },
+      {
+        "field": "titre",
+        "n": 46,
+        "correct": 39,
+        "accuracy_pct": 84.8
+      },
+      {
+        "field": "vote",
+        "n": 46,
+        "correct": 35,
+        "accuracy_pct": 76.1
+      },
+      {
+        "field": "page",
+        "n": 46,
+        "correct": 33,
+        "accuracy_pct": 71.7
+      },
+      {
+        "field": "theme",
+        "n": 46,
+        "correct": 30,
+        "accuracy_pct": 65.2
+      },
+      {
+        "field": "statut",
+        "n": 46,
+        "correct": 16,
+        "accuracy_pct": 34.8
+      }
+    ]
+  },
+  "sae302": {
+    "meta": {
+      "title": "Data Warehouse Prix des Carburants (France 2024–2025)",
+      "year": 2026,
+      "binome": "Safi & Naïm",
+      "raw_xml_records_approx": 9000000,
+      "fact_rows_exact": 2662330,
+      "fact_rows_innodb_estimate": 2653802,
+      "fact_rows_2024": 1273993,
+      "fact_rows_2025": 1388337,
+      "stations_active_2024": 9557,
+      "stations_active_2025": 9726,
+      "dim_station_rows": 14303,
+      "dim_date_rows": 731,
+      "dim_carburant_rows": 6,
+      "mariadb_fact_size_mib": 157.2,
+      "use_cases": [
+        "Initialisation globale 2024–2025 (DROP/CREATE DDL + dimensions + faits par lots de 5 000)",
+        "Mise à jour incrémentale journalière (SCD Type 1 via Insert/Update sur idStation)"
+      ]
+    },
+    "star_schema": {
+      "cube_version": "Cube v1 (init_schema_cube_v1.sql)",
+      "cube_v2_note": "d_services appartient au cahier des charges Cube v2 (non implémenté dans init_schema_cube_v1.sql).",
+      "fact_table": {
+        "name": "f_prixCarburant",
+        "pk": [
+          "idDate",
+          "idStation"
+        ],
+        "fks": [
+          "idDate -> d_Date.idDate",
+          "idStation -> d_Station.idStation"
+        ],
+        "measures": [
+          "SP95",
+          "SP98",
+          "GPLc",
+          "E10",
+          "E85",
+          "gazole"
+        ]
+      },
+      "dimensions": [
+        {
+          "name": "d_Station",
+          "pk": "idStation",
+          "rows": 14303,
+          "scd": "Type 1 (Insert/Update)",
+          "attributes": [
+            "automate",
+            "latitude",
+            "longitude",
+            "autoroute",
+            "ville",
+            "cp",
+            "departement",
+            "region"
+          ]
+        },
+        {
+          "name": "d_Date",
+          "pk": "idDate",
+          "rows": 731,
+          "attributes": [
+            "date",
+            "numMois",
+            "nomMois",
+            "annee",
+            "numJourSemaine",
+            "numJourAnnee",
+            "numSemaine",
+            "weekEnd"
+          ]
+        },
+        {
+          "name": "d_carburant",
+          "pk": null,
+          "rows": 6,
+          "note": "Table auxiliaire de référence dans MariaDB (6 lignes, sans FK dans init_schema_cube_v1.sql ; Cube v1 pivote les 6 carburants en colonnes dans f_prixCarburant)."
+        }
+      ]
+    },
+    "olap_insights": {
+      "highway_surcharge": [
+        {
+          "network": "Hors autoroute",
+          "gazole": 1.67,
+          "sp95": 1.777,
+          "e10": 1.741,
+          "sp98": 1.84,
+          "records": 2457437
+        },
+        {
+          "network": "Sur autoroute",
+          "gazole": 1.835,
+          "sp95": 1.802,
+          "e10": 1.914,
+          "sp98": 2.015,
+          "records": 204893
+        }
+      ],
+      "regional_extremes": [
+        {
+          "region": "Corse",
+          "gazole": 1.78,
+          "e10": 1.851,
+          "stations": 124
+        },
+        {
+          "region": "Île-de-France",
+          "gazole": 1.733,
+          "e10": 1.793,
+          "stations": 862
+        },
+        {
+          "region": "Grand Est",
+          "gazole": 1.68,
+          "e10": 1.746,
+          "stations": 872
+        },
+        {
+          "region": "Pays de la Loire",
+          "gazole": 1.654,
+          "e10": 1.724,
+          "stations": 562
+        },
+        {
+          "region": "Bretagne",
+          "gazole": 1.644,
+          "e10": 1.714,
+          "stations": 556
+        }
+      ],
+      "monthly_series_2024_2025": [
+        {
+          "ym": "2024-01",
+          "gazole": 1.768,
+          "sp98": 1.889
+        },
+        {
+          "ym": "2024-02",
+          "gazole": 1.834,
+          "sp98": 1.93
+        },
+        {
+          "ym": "2024-03",
+          "gazole": 1.806,
+          "sp98": 1.953
+        },
+        {
+          "ym": "2024-04",
+          "gazole": 1.798,
+          "sp98": 1.996
+        },
+        {
+          "ym": "2024-05",
+          "gazole": 1.736,
+          "sp98": 1.971
+        },
+        {
+          "ym": "2024-06",
+          "gazole": 1.722,
+          "sp98": 1.931
+        },
+        {
+          "ym": "2024-07",
+          "gazole": 1.734,
+          "sp98": 1.926
+        },
+        {
+          "ym": "2024-08",
+          "gazole": 1.668,
+          "sp98": 1.879
+        },
+        {
+          "ym": "2024-09",
+          "gazole": 1.621,
+          "sp98": 1.817
+        },
+        {
+          "ym": "2024-10",
+          "gazole": 1.638,
+          "sp98": 1.837
+        },
+        {
+          "ym": "2024-11",
+          "gazole": 1.66,
+          "sp98": 1.841
+        },
+        {
+          "ym": "2024-12",
+          "gazole": 1.675,
+          "sp98": 1.848
+        },
+        {
+          "ym": "2025-01",
+          "gazole": 1.732,
+          "sp98": 1.89
+        },
+        {
+          "ym": "2025-02",
+          "gazole": 1.725,
+          "sp98": 1.886
+        },
+        {
+          "ym": "2025-03",
+          "gazole": 1.669,
+          "sp98": 1.831
+        },
+        {
+          "ym": "2025-04",
+          "gazole": 1.598,
+          "sp98": 1.803
+        },
+        {
+          "ym": "2025-05",
+          "gazole": 1.576,
+          "sp98": 1.791
+        },
+        {
+          "ym": "2025-06",
+          "gazole": 1.628,
+          "sp98": 1.812
+        },
+        {
+          "ym": "2025-07",
+          "gazole": 1.661,
+          "sp98": 1.797
+        },
+        {
+          "ym": "2025-08",
+          "gazole": 1.629,
+          "sp98": 1.798
+        },
+        {
+          "ym": "2025-09",
+          "gazole": 1.639,
+          "sp98": 1.81
+        },
+        {
+          "ym": "2025-10",
+          "gazole": 1.628,
+          "sp98": 1.798
+        },
+        {
+          "ym": "2025-11",
+          "gazole": 1.703,
+          "sp98": 1.824
+        },
+        {
+          "ym": "2025-12",
+          "gazole": 1.617,
+          "sp98": 1.78
+        }
+      ]
+    },
+    "sql_snippets": {
+      "ddl_star_schema": "-- DIMENSION STATION\nDROP TABLE IF EXISTS f_prixCarburant;\nDROP TABLE IF EXISTS d_Station;\nCREATE TABLE d_Station (\n    idStation INT PRIMARY KEY,\n    automate TINYINT DEFAULT 0,\n    latitude DECIMAL(9, 6),\n    longitude DECIMAL(9, 6),\n    autoroute VARCHAR(100),\n    ville VARCHAR(100),\n    cp VARCHAR(10),\n    departement VARCHAR(10),\n    region VARCHAR(100)\n);\n\n-- DIMENSION DATE\nDROP TABLE IF EXISTS d_Date;\nCREATE TABLE d_Date (\n    idDate INT PRIMARY KEY,\n    date DATE NOT NULL,\n    numMois INT,\n    nomMois VARCHAR(20),\n    annee INT,\n    numJourSemaine INT,\n    numJourAnnee INT,\n    numSemaine INT,\n    weekEnd VARCHAR(10)\n);\n\n-- TABLE DE FAITS\nCREATE TABLE f_prixCarburant (\n    idDate INT NOT NULL,\n    idStation INT NOT NULL,\n    SP95 DECIMAL(6, 3) NULL,\n    SP98 DECIMAL(6, 3) NULL,\n    GPLc DECIMAL(6, 3) NULL,\n    E10 DECIMAL(6, 3) NULL,\n    E85 DECIMAL(6, 3) NULL,\n    gazole DECIMAL(6, 3) NULL,\n    PRIMARY KEY (idDate, idStation),\n    CONSTRAINT fk_fait_date FOREIGN KEY (idDate) REFERENCES d_Date (idDate),\n    CONSTRAINT fk_fait_station FOREIGN KEY (idStation) REFERENCES d_Station (idStation)\n);",
+      "olap_highway": "SELECT\n    CASE WHEN s.autoroute = 1 THEN 'Sur autoroute' ELSE 'Hors autoroute' END AS type_reseau,\n    ROUND(AVG(f.gazole), 3) AS gazole_moyen,\n    ROUND(AVG(f.SP95), 3)   AS sp95_moyen,\n    ROUND(AVG(f.E10), 3)    AS e10_moyen,\n    ROUND(AVG(f.SP98), 3)   AS sp98_moyen,\n    COUNT(*)                AS volume_releves\nFROM f_prixCarburant f\nJOIN d_Station s ON f.idStation = s.idStation\nGROUP BY s.autoroute;",
+      "olap_monthly": "SELECT\n    d.annee,\n    d.numMois,\n    d.nomMois,\n    ROUND(AVG(f.gazole), 3) AS gazole_moyen,\n    ROUND(AVG(f.SP98), 3)   AS sp98_moyen\nFROM f_prixCarburant f\nJOIN d_Date d ON f.idDate = d.idDate\nGROUP BY d.annee, d.numMois, d.nomMois\nORDER BY d.annee, d.numMois;",
+      "hop_cli": "hop-conf.bat --project-create --project=SAE_Carburant --project-home=\"%PROJECT_ROOT%\" --project-config-file=\"%PROJECT_ROOT%\\project-config.json\"\nhop-run.bat -j SAE_Carburant -r local -f \"%PROJECT_ROOT%\\01_workflows\\w_chargement_global.hwf\""
+    }
+  }
+}
